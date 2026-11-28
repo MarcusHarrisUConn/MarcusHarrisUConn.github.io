@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Software – Marcus Harris</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/mh-favicon.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1ec4d1ab2391f885e84976bddda7d0d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  (function () {
+    var storageKey = "site-theme";
+    try {
+      var stored = localStorage.getItem(storageKey);
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (_error) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Marcus Harris</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Current Projects</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-software" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Software</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-software">    
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">All Software &amp; PDFs</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/specshiny/">
+ <span class="dropdown-text">specshiny — Dynamic Shiny UIs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/slurmpilot/">
+ <span class="dropdown-text">slurmpilot — SLURM Cluster &amp; Shiny Offload</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/statci/">
+ <span class="dropdown-text">statci — Statistical Verification &amp; Auditing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/rcapsule/">
+ <span class="dropdown-text">rcapsule — Reproducibility Capsules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/llmmetric/">
+ <span class="dropdown-text">llmmetric — Psychometric LLM Validation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/airgapllm/">
+ <span class="dropdown-text">airgapllm — Offline Local LLM Workflows</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/mlmr/">
+ <span class="dropdown-text">mlmr — Multilevel Modeling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/MarcusHarrisUConn/mcsimr">
+ <span class="dropdown-text">mcsimr — Monte Carlo Simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/MarcusHarrisUConn/DSEMr">
+ <span class="dropdown-text">DSEMr — Dynamic SEM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#package-documentation-index" id="toc-package-documentation-index" class="nav-link active" data-scroll-target="#package-documentation-index">Package &amp; Documentation Index</a></li>
+  <li><a href="#specshiny" id="toc-specshiny" class="nav-link" data-scroll-target="#specshiny">specshiny</a></li>
+  <li><a href="#slurmpilot" id="toc-slurmpilot" class="nav-link" data-scroll-target="#slurmpilot">slurmpilot</a></li>
+  <li><a href="#statci" id="toc-statci" class="nav-link" data-scroll-target="#statci">statci</a></li>
+  <li><a href="#rcapsule" id="toc-rcapsule" class="nav-link" data-scroll-target="#rcapsule">rcapsule</a></li>
+  <li><a href="#llmmetric" id="toc-llmmetric" class="nav-link" data-scroll-target="#llmmetric">llmmetric</a></li>
+  <li><a href="#airgapllm" id="toc-airgapllm" class="nav-link" data-scroll-target="#airgapllm">airgapllm</a></li>
+  <li><a href="#mlmr" id="toc-mlmr" class="nav-link" data-scroll-target="#mlmr">mlmr</a></li>
+  <li><a href="#mcsimr" id="toc-mcsimr" class="nav-link" data-scroll-target="#mcsimr">mcsimr</a></li>
+  <li><a href="#dsemr" id="toc-dsemr" class="nav-link" data-scroll-target="#dsemr">DSEMr</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Software</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>I build open-source R packages and Shiny applications for research methods, computational reproducibility, automated statistical verification, and psychometric evaluation. These projects support my <a href="./research.html#computational-credibility">Computational Credibility research program</a> by making computational workflows transparent, auditable, and reproducible.</p>
+<section id="package-documentation-index" class="level2">
+<h2 class="anchored" data-anchor-id="package-documentation-index">Package &amp; Documentation Index</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Package</th>
+<th style="text-align: left;">Focus</th>
+<th style="text-align: left;">Docs</th>
+<th style="text-align: left;">Manual</th>
+<th style="text-align: left;">Guide</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>specshiny</code></strong></td>
+<td style="text-align: left;">Neuro-symbolic study specs &amp; dynamic Shiny UIs</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/specshiny/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/specshiny/specshiny-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/specshiny/specshiny-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/specshiny">GitHub</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>slurmpilot</code></strong></td>
+<td style="text-align: left;">Auto-profiling SLURM cluster orchestration &amp; Shiny offload</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/slurmpilot/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/slurmpilot">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>statci</code></strong></td>
+<td style="text-align: left;">AST statistical linter, SBC fuzzing &amp; manuscript auditing</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/statci/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/statci/statci-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/statci/statci-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/statci">GitHub</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>rcapsule</code></strong></td>
+<td style="text-align: left;">Multi-target containers, CycloneDX SBOM &amp; verification</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/rcapsule/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/rcapsule">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>llmmetric</code></strong></td>
+<td style="text-align: left;">Psychometric validation (G/D-studies, DPF) &amp; PPI++</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/llmmetric/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/llmmetric">GitHub</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>airgapllm</code></strong></td>
+<td style="text-align: left;">Verifiably offline IRB/HIPAA local LLM pipelines</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/airgapllm/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/airgapllm">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>mlmr</code></strong></td>
+<td style="text-align: left;">Mixed-effects and multilevel modeling with <code>lme4</code></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/mlmr/">Site</a></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/mlmr">GitHub</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>mcsimr</code></strong></td>
+<td style="text-align: left;">Monte Carlo simulation workbench (<code>lavaan</code> / OLS)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/mcsimr">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>DSEMr</code></strong></td>
+<td style="text-align: left;">Dynamic structural equation modeling (Rust backend)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/DSEMr">GitHub</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="specshiny" class="level2">
+<h2 class="anchored" data-anchor-id="specshiny">specshiny</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/specshiny.png" alt="specshiny hex logo" class="software-hex">
+<div>
+<em>Neuro-symbolic specification engine for dynamic Shiny apps | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>specshiny</code> breaks the flexibility-vs.-accessibility trade-off in statistical Shiny apps. It compiles natural-language study descriptions into a strictly schema-validated intermediate representation (IR), dynamically synthesizes minimal <code>bslib</code>/Shiny controls with bidirectional synchronization, Undo/Redo history, and visual diffs, and deterministically compiles AST-verified R scripts, Quarto reports, and reproducible study bundles without evaluating untrusted LLM output.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/specshiny/">Open the specshiny documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/specshiny/specshiny-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/specshiny/specshiny-guide.pdf">Download Architecture &amp; Field Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/specshiny">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/specshiny/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/specshiny"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>specshiny<span class="sc">::</span><span class="fu">run_specshiny_demo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="slurmpilot" class="level2">
+<h2 class="anchored" data-anchor-id="slurmpilot">slurmpilot</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/slurmpilot.png" alt="slurmpilot hex logo" class="software-hex">
+<div>
+<em>Auto-profiling SLURM cluster orchestration &amp; async Shiny offload | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>slurmpilot</code> eliminates manual SLURM scripting, blind <code>--mem</code>/<code>--time</code> guessing, and frozen Shiny servers for compute-heavy R workflows. It runs empirical micro-pilots in isolated child processes to measure true peak RSS and runtime, auto-computes optimal SLURM array chunking and Apptainer recipes, orchestrates single-stage and multi-stage job DAGs with atomic SHA-256 checkpoints and surgical retries, and ships drop-in non-blocking <code>bslib</code>/Shiny telemetry modules.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/slurmpilot/">Open the slurmpilot documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf">Download HPC Field Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/slurmpilot">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/slurmpilot/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/slurmpilot"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>slurmpilot<span class="sc">::</span><span class="fu">run_demo_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="statci" class="level2">
+<h2 class="anchored" data-anchor-id="statci">statci</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/statci.png" alt="statci hex logo" class="software-hex">
+<div>
+<em>Statistical verification, calibration fuzzing, and manuscript auditing | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>statci</code> brings automated continuous integration and verification to statistical R pipelines and manuscripts. It includes a 20-rule AST methodological linter with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance checks, Quarto/RMarkdown/LaTeX manuscript-to-model consistency auditing, multiverse specification-curve robustness suites, and standalone HTML audit dashboards.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/statci/">Open the statci documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/statci/statci-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/statci/statci-guide.pdf">Download Field Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/statci">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/statci/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/statci"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="rcapsule" class="level2">
+<h2 class="anchored" data-anchor-id="rcapsule">rcapsule</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/rcapsule.png" alt="rcapsule hex logo" class="software-hex">
+<div>
+<em>Reproducibility capsules and multi-target containerization | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>rcapsule</code> compiles R analysis projects, Quarto manuscripts, R Markdown reports, <code>targets</code> pipelines, and Shiny apps into lean Docker, Docker Compose, and HPC-ready Apptainer containers. It resolves OS system libraries and compiled scientific toolchains (<code>CmdStan</code>, <code>TMB</code>, <code>RTMB</code>, <code>JAGS</code>, <code>C++</code>, <code>Rust</code>, <code>Python</code>), records signed <code>capsule.json</code> manifests with SHA-256 artifact hashes, exports CycloneDX 1.5 SBOMs, and produces cryptographic HTML reproducibility verification certificates.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/rcapsule/">Open the rcapsule documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf">Download Reproducibility Field Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/rcapsule">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/rcapsule/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/rcapsule"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="llmmetric" class="level2">
+<h2 class="anchored" data-anchor-id="llmmetric">llmmetric</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/llmmetric.png" alt="llmmetric hex logo" class="software-hex">
+<div>
+<em>Psychometric validation and Prediction-Powered Inference for LLM-coded data | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>llmmetric</code> treats large language models explicitly as fallible measurement instruments. It orchestrates crossed multi-facet coding designs with strict JSON schema validation, resumable checkpointing, and pluggable local (<code>Ollama</code>) or API backends; estimates Generalizability Theory variance components, D-study reliability projections, temporal drift, and Differential Prompt Functioning (DPF); and implements Prediction-Powered Inference (PPI, PPI++, IPW-PPI, cross-fitted calibration, and clustered/multilevel extensions) with APA tables and <code>ggplot2</code> diagnostics.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/llmmetric/">Open the llmmetric documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf">Download Psychometric AI &amp; PPI Methods Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/llmmetric">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/llmmetric/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/llmmetric"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="airgapllm" class="level2">
+<h2 class="anchored" data-anchor-id="airgapllm">airgapllm</h2>
+<div class="software-hex-wrap">
+<img src="assets/logos/airgapllm.png" alt="airgapllm hex logo" class="software-hex">
+<div>
+<em>Verifiably offline local large language model workflows under IRB/HIPAA | v0.6.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>airgapllm</code> is a privacy-first workbench for running open-weights local LLMs (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code>) on sensitive human-subjects text under IRB, HIPAA, and FERPA protocols with zero external API leakage. It generates network-isolated Docker and Apptainer specs with pinned SHA-256 digests, performs deterministic pre-inference PII redaction and keyed HMAC-SHA256 pseudonymization, audits <code>k</code>-anonymity/<code>l</code>-diversity risk, executes crash-resumable schema-enforced extraction, and writes tamper-evident hash-chained JSONL audit logs and IRB compliance packets.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/airgapllm/">Open the airgapllm documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf">Download IRB / HIPAA Field Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/airgapllm">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/airgapllm/issues">Report issues</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/airgapllm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="mlmr" class="level2">
+<h2 class="anchored" data-anchor-id="mlmr">mlmr</h2>
+<p><code>mlmr</code> is an R package and Shiny app for fitting, understanding, and reporting mixed-effects and multilevel models. It is designed for researchers, instructors, graduate students, and applied analysts who want a guided model-building workflow without giving up transparent R code.</p>
+<p>The app uses <code>lme4</code> under the hood and supports model setup, centering choices, fixed and random effects, interaction terms, APA-style tables, equations, diagnostics, and reproducible exports.</p>
+<ul>
+<li><a href="https://marcusharrisphd.com/mlmr/">Open the mlmr documentation site</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/mlmr">View the GitHub repository</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/mlmr/issues">Report issues or give beta feedback</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/mlmr"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>mlmr<span class="sc">::</span><span class="fu">run_mlmr</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="mcsimr" class="level2">
+<h2 class="anchored" data-anchor-id="mcsimr">mcsimr</h2>
+<p><em>Monte Carlo simulation design and reporting | Early development</em></p>
+<p><code>mcsimr</code> is an R package and Shiny workbench for designing, running, and reporting Monte Carlo simulation studies in the social and behavioral sciences. Its main focus is structural equation modeling with <code>lavaan</code>, with OLS regression available as a simpler starting point.</p>
+<p>Researchers can vary population parameters, sample sizes, estimators, missing-data mechanisms, and distributional conditions, then examine performance measures such as bias, coverage, power, and convergence. The workflow supports reproducible R code, parallel execution, checkpoints, and Quarto exports with tables, figures, and reporting materials. The package is under active development, and its API may evolve.</p>
+<ul>
+<li><a href="https://github.com/MarcusHarrisUConn/mcsimr">View the GitHub repository and documentation</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/mcsimr/issues">Report issues or give feedback</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"MarcusHarrisUConn/mcsimr"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>mcsimr<span class="sc">::</span><span class="fu">use_mcsimr_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="dsemr" class="level2">
+<h2 class="anchored" data-anchor-id="dsemr">DSEMr</h2>
+<p><em>Dynamic structural equation modeling | Experimental foundation release</em></p>
+<p><code>DSEMr</code> is an R package under active development for dynamic structural equation modeling. It aims to support transparent, reproducible workflows for studying time-series relations within people and variation across people, including methodological research and Monte Carlo studies.</p>
+<p>The current estimation scope covers Gaussian AR(1) models for a single time series, with optional contemporaneous covariates, and an experimental two-level Gaussian AR(1) model using an R reference engine. The package combines a <code>lavaan</code>-inspired model language with a Rust numerical backend. Broader latent, categorical, and other DSEM model families remain development targets; this release is not a general replacement for Mplus.</p>
+<ul>
+<li><a href="https://github.com/MarcusHarrisUConn/DSEMr">View the GitHub repository and documentation</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/DSEMr/blob/main/docs/PARITY.md">View the current model support and validation roadmap</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/DSEMr/issues">Report issues or give feedback</a></li>
+</ul>
+<p>Source installation requires R 4.2 or later and a Rust toolchain with Cargo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"MarcusHarrisUConn/DSEMr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle innie and outie mode" aria-pressed="true">
+  <span class="theme-toggle-label">Innie</span>
+  <span class="theme-toggle-track" aria-hidden="true">
+    <span class="theme-toggle-thumb"></span>
+  </span>
+</button>
+
+<script>
+  (function () {
+    var storageKey = "site-theme";
+
+    function getTheme() {
+      try {
+        var stored = localStorage.getItem(storageKey);
+        if (stored === "light" || stored === "dark") {
+          return stored;
+        }
+      } catch (_error) {}
+      return document.documentElement.getAttribute("data-theme") || "dark";
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch (_error) {}
+    }
+
+    function syncButton(button, theme) {
+      var label = button.querySelector(".theme-toggle-label");
+      label.textContent = theme === "dark" ? "Innie" : "Outie";
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      button.classList.toggle("is-light", theme === "light");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var button = document.getElementById("theme-toggle");
+      if (!button) {
+        return;
+      }
+
+      var theme = getTheme();
+      setTheme(theme);
+      syncButton(button, theme);
+
+      button.addEventListener("click", function () {
+        var current = getTheme();
+        var next = current === "dark" ? "light" : "dark";
+        setTheme(next);
+        syncButton(button, next);
+      });
+    });
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
