@@ -11,7 +11,56 @@
     "href": "software.html",
     "title": "Software",
     "section": "",
-    "text": "I build open-source tools for research methods, reproducible workflows, and statistical reporting. These projects contribute to my emerging Computational Credibility research program by making computational methods and workflows more transparent and open to evaluation. Development stages and current capabilities vary by package."
+    "text": "I build open-source R packages and Shiny applications for research methods, computational reproducibility, automated statistical verification, and psychometric evaluation. These projects support my Computational Credibility research program by making computational workflows transparent, auditable, and reproducible."
+  },
+  {
+    "objectID": "software.html#package-documentation-index",
+    "href": "software.html#package-documentation-index",
+    "title": "Software",
+    "section": "Package & Documentation Index",
+    "text": "Package & Documentation Index\n\n\n\nPackage\nFocus\nDocs Site\nReference Manual\nField Guide\nSource\n\n\n\n\nspecshiny\nNeuro-symbolic study specs & dynamic Shiny UIs\nWebsite\nPDF\nPDF\nGitHub\n\n\nslurmpilot\nAuto-profiling SLURM cluster orchestration & Shiny offload\nWebsite\nPDF\nPDF\nGitHub\n\n\nstatci\nAST statistical linter, SBC fuzzing & manuscript auditing\nWebsite\nPDF\nPDF\nGitHub\n\n\nrcapsule\nMulti-target containers, CycloneDX SBOM & verification\nWebsite\nPDF\nPDF\nGitHub\n\n\nllmmetric\nPsychometric validation (G/D-studies, DPF) & PPI++\nWebsite\nPDF\nPDF\nGitHub\n\n\nairgapllm\nVerifiably offline IRB/HIPAA local LLM pipelines\nWebsite\nPDF\nPDF\nGitHub\n\n\nmlmr\nMixed-effects and multilevel modeling with lme4\nWebsite\n—\n—\nGitHub\n\n\nmcsimr\nMonte Carlo simulation workbench (lavaan / OLS)\n—\n—\n—\nGitHub\n\n\nDSEMr\nDynamic structural equation modeling (Rust backend)\n—\n—\n—\nGitHub"
+  },
+  {
+    "objectID": "software.html#specshiny",
+    "href": "software.html#specshiny",
+    "title": "Software",
+    "section": "specshiny",
+    "text": "specshiny\n\n\n\nNeuro-symbolic specification engine for dynamic Shiny apps | v0.6.0 (CRAN-ready)\n\n\nspecshiny breaks the flexibility-vs.-accessibility trade-off in statistical Shiny apps. It compiles natural-language study descriptions into a strictly schema-validated intermediate representation (IR), dynamically synthesizes minimal bslib/Shiny controls with bidirectional synchronization, Undo/Redo history, and visual diffs, and deterministically compiles AST-verified R scripts, Quarto reports, and reproducible study bundles without evaluating untrusted LLM output.\n\nOpen the specshiny documentation site\nDownload Reference Manual (PDF) | Download Architecture & Field Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/specshiny\")\nspecshiny::run_specshiny_demo()"
+  },
+  {
+    "objectID": "software.html#slurmpilot",
+    "href": "software.html#slurmpilot",
+    "title": "Software",
+    "section": "slurmpilot",
+    "text": "slurmpilot\n\n\n\nAuto-profiling SLURM cluster orchestration & async Shiny offload | v0.6.0 (CRAN-ready)\n\n\nslurmpilot eliminates manual SLURM scripting, blind --mem/--time guessing, and frozen Shiny servers for compute-heavy R workflows. It runs empirical micro-pilots in isolated child processes to measure true peak RSS and runtime, auto-computes optimal SLURM array chunking and Apptainer recipes, orchestrates single-stage and multi-stage job DAGs with atomic SHA-256 checkpoints and surgical retries, and ships drop-in non-blocking bslib/Shiny telemetry modules.\n\nOpen the slurmpilot documentation site\nDownload Reference Manual (PDF) | Download HPC Field Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/slurmpilot\")\nslurmpilot::run_demo_app()"
+  },
+  {
+    "objectID": "software.html#statci",
+    "href": "software.html#statci",
+    "title": "Software",
+    "section": "statci",
+    "text": "statci\n\n\n\nStatistical verification, calibration fuzzing, and manuscript auditing | v0.6.0 (CRAN-ready)\n\n\nstatci brings automated continuous integration and verification to statistical R pipelines and manuscripts. It includes a 20-rule AST methodological linter with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance checks, Quarto/RMarkdown/LaTeX manuscript-to-model consistency auditing, multiverse specification-curve robustness suites, and standalone HTML audit dashboards.\n\nOpen the statci documentation site\nDownload Reference Manual (PDF) | Download Field Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/statci\")"
+  },
+  {
+    "objectID": "software.html#rcapsule",
+    "href": "software.html#rcapsule",
+    "title": "Software",
+    "section": "rcapsule",
+    "text": "rcapsule\n\n\n\nReproducibility capsules and multi-target containerization | v0.6.0 (CRAN-ready)\n\n\nrcapsule compiles R analysis projects, Quarto manuscripts, R Markdown reports, targets pipelines, and Shiny apps into lean Docker, Docker Compose, and HPC-ready Apptainer containers. It resolves OS system libraries and compiled scientific toolchains (CmdStan, TMB, RTMB, JAGS, C++, Rust, Python), records signed capsule.json manifests with SHA-256 artifact hashes, exports CycloneDX 1.5 SBOMs, and produces cryptographic HTML reproducibility verification certificates.\n\nOpen the rcapsule documentation site\nDownload Reference Manual (PDF) | Download Reproducibility Field Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/rcapsule\")"
+  },
+  {
+    "objectID": "software.html#llmmetric",
+    "href": "software.html#llmmetric",
+    "title": "Software",
+    "section": "llmmetric",
+    "text": "llmmetric\n\n\n\nPsychometric validation and Prediction-Powered Inference for LLM-coded data | v0.6.0 (CRAN-ready)\n\n\nllmmetric treats large language models explicitly as fallible measurement instruments. It orchestrates crossed multi-facet coding designs with strict JSON schema validation, resumable checkpointing, and pluggable local (Ollama) or API backends; estimates Generalizability Theory variance components, D-study reliability projections, temporal drift, and Differential Prompt Functioning (DPF); and implements Prediction-Powered Inference (PPI, PPI++, IPW-PPI, cross-fitted calibration, and clustered/multilevel extensions) with APA tables and ggplot2 diagnostics.\n\nOpen the llmmetric documentation site\nDownload Reference Manual (PDF) | Download Psychometric AI & PPI Methods Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/llmmetric\")"
+  },
+  {
+    "objectID": "software.html#airgapllm",
+    "href": "software.html#airgapllm",
+    "title": "Software",
+    "section": "airgapllm",
+    "text": "airgapllm\n\n\n\nVerifiably offline local large language model workflows under IRB/HIPAA | v0.6.0 (CRAN-ready)\n\n\nairgapllm is a privacy-first workbench for running open-weights local LLMs (Ollama, llama.cpp, vLLM) on sensitive human-subjects text under IRB, HIPAA, and FERPA protocols with zero external API leakage. It generates network-isolated Docker and Apptainer specs with pinned SHA-256 digests, performs deterministic pre-inference PII redaction and keyed HMAC-SHA256 pseudonymization, audits k-anonymity/l-diversity risk, executes crash-resumable schema-enforced extraction, and writes tamper-evident hash-chained JSONL audit logs and IRB compliance packets.\n\nOpen the airgapllm documentation site\nDownload Reference Manual (PDF) | Download IRB / HIPAA Field Guide (PDF)\nView the GitHub repository | Report issues\n\npak::pak(\"MarcusHarrisUConn/airgapllm\")"
   },
   {
     "objectID": "software.html#mlmr",
@@ -60,7 +109,7 @@
     "href": "research.html#research-activities",
     "title": "Research",
     "section": "Research Activities",
-    "text": "Research Activities\nReproducibiliBuddy Team (ACORN Lab)\n\nI lead the ReproducibiliBuddy team’s code review efforts within ACORN Lab, focusing on reproducible workflows, evaluation rubrics, and practical guidance for transparent computational research.\n\n\nPublications\n\n\nHarris, M.A., & McCoach, D.B. (2025). Classify with Caution: An illustrative Example Using Mixture Models and Machine Learning. Journal of Research in Personality.\n\n\n\n\nPreprints\n\n\n\n\nCode Repositories\n\n\n\n\nPosters\n\n\n\n\nTalks\n\n\nHarris, M.A. (2025). Open Science Conversations – Fall 2025 Brown Bag. University of Connecticut Language and Cognition Psychology program, Storrs, CT."
+    "text": "Research Activities\nReproducibiliBuddy Team (ACORN Lab)\n\nI lead the ReproducibiliBuddy team’s code review efforts within ACORN Lab, focusing on reproducible workflows, evaluation rubrics, and practical guidance for transparent computational research.\n\n\nPublications\n\n\nHarris, M.A., & McCoach, D.B. (2025). Classify with Caution: An illustrative Example Using Mixture Models and Machine Learning. Journal of Research in Personality.\n\n\n\n\nPreprints\n\n\n\n\nCode Repositories\n\n\nspecshiny — Neuro-symbolic specification engine for dynamic Shiny UIs and AST-verified R/Quarto code synthesis (Docs | Manual PDF | Guide PDF)\nslurmpilot — Empirical micro-pilot profiling, optimal SLURM array chunking, DAGs, and non-blocking Shiny compute offload (Docs | Manual PDF | Guide PDF)\nstatci — 20-rule AST statistical linter, Simulation-Based Calibration (SBC) fuzzing, manuscript auditing, and multiverse robustness suites (Docs | Manual PDF | Guide PDF)\nrcapsule — Multi-target Docker/Apptainer reproducibility capsules, CycloneDX 1.5 SBOMs, and SHA-256 verification certificates (Docs | Manual PDF | Guide PDF)\nllmmetric — Psychometric validation (G/D-studies, DPF, temporal drift) and Prediction-Powered Inference (PPI/PPI++) for LLM-coded data (Docs | Manual PDF | Guide PDF)\nairgapllm — Verifiably offline local LLM workflows with deterministic PII redaction, k-anonymity checks, and IRB/HIPAA audit packets (Docs | Manual PDF | Guide PDF)\nmlmr — Interactive Shiny app and R toolkit for mixed-effects and multilevel models using lme4 (Docs)\nmcsimr — Local-first R package and Shiny workbench for reproducible Monte Carlo simulation studies\nDSEMr — Dynamic structural equation modeling combining a lavaan-inspired syntax with a Rust numerical backend\n\n\n\n\nPosters\n\n\n\n\nTalks\n\n\nHarris, M.A. (2025). Open Science Conversations – Fall 2025 Brown Bag. University of Connecticut Language and Cognition Psychology program, Storrs, CT."
   },
   {
     "objectID": "essays/measurement-infrastructure.html",

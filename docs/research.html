@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ac7d2373332163a239a79b5d8c3fe635.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fc264ad75fdec7298a2b911cebd66c66.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,10 +115,55 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Current Projects</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./software.html"> 
-<span class="menu-text">Software</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-software" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Software</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-software">    
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">All Software &amp; PDFs</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/specshiny/">
+ <span class="dropdown-text">specshiny — Dynamic Shiny UIs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/slurmpilot/">
+ <span class="dropdown-text">slurmpilot — SLURM Cluster &amp; Shiny Offload</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/statci/">
+ <span class="dropdown-text">statci — Statistical Verification &amp; Auditing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/rcapsule/">
+ <span class="dropdown-text">rcapsule — Reproducibility Capsules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/llmmetric/">
+ <span class="dropdown-text">llmmetric — Psychometric LLM Validation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/airgapllm/">
+ <span class="dropdown-text">airgapllm — Offline Local LLM Workflows</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="https://marcusharrisphd.com/mlmr/">
+ <span class="dropdown-text">mlmr — Multilevel Modeling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/MarcusHarrisUConn/mcsimr">
+ <span class="dropdown-text">mcsimr — Monte Carlo Simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/MarcusHarrisUConn/DSEMr">
+ <span class="dropdown-text">DSEMr — Dynamic SEM</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./cv.html"> 
 <span class="menu-text">CV</span></a>
@@ -197,6 +242,17 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 <strong>Code Repositories</strong>
 </summary>
+<ul>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/specshiny">specshiny</a></strong> — Neuro-symbolic specification engine for dynamic Shiny UIs and AST-verified R/Quarto code synthesis (<a href="https://marcusharrisphd.com/specshiny/">Docs</a> | <a href="https://marcusharrisphd.com/specshiny/specshiny-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/specshiny/specshiny-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/slurmpilot">slurmpilot</a></strong> — Empirical micro-pilot profiling, optimal SLURM array chunking, DAGs, and non-blocking Shiny compute offload (<a href="https://marcusharrisphd.com/slurmpilot/">Docs</a> | <a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/statci">statci</a></strong> — 20-rule AST statistical linter, Simulation-Based Calibration (SBC) fuzzing, manuscript auditing, and multiverse robustness suites (<a href="https://marcusharrisphd.com/statci/">Docs</a> | <a href="https://marcusharrisphd.com/statci/statci-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/statci/statci-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/rcapsule">rcapsule</a></strong> — Multi-target Docker/Apptainer reproducibility capsules, CycloneDX 1.5 SBOMs, and SHA-256 verification certificates (<a href="https://marcusharrisphd.com/rcapsule/">Docs</a> | <a href="https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/llmmetric">llmmetric</a></strong> — Psychometric validation (G/D-studies, DPF, temporal drift) and Prediction-Powered Inference (PPI/PPI++) for LLM-coded data (<a href="https://marcusharrisphd.com/llmmetric/">Docs</a> | <a href="https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/airgapllm">airgapllm</a></strong> — Verifiably offline local LLM workflows with deterministic PII redaction, <code>k</code>-anonymity checks, and IRB/HIPAA audit packets (<a href="https://marcusharrisphd.com/airgapllm/">Docs</a> | <a href="https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf">Manual PDF</a> | <a href="https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf">Guide PDF</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/mlmr">mlmr</a></strong> — Interactive Shiny app and R toolkit for mixed-effects and multilevel models using <code>lme4</code> (<a href="https://marcusharrisphd.com/mlmr/">Docs</a>)</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/mcsimr">mcsimr</a></strong> — Local-first R package and Shiny workbench for reproducible Monte Carlo simulation studies</li>
+<li><strong><a href="https://github.com/MarcusHarrisUConn/DSEMr">DSEMr</a></strong> — Dynamic structural equation modeling combining a <code>lavaan</code>-inspired syntax with a Rust numerical backend</li>
+</ul>
 </details>
 <details>
 <summary>

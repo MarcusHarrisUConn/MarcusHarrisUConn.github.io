@@ -39,6 +39,16 @@ I lead the ReproducibiliBuddy team's code review efforts within ACORN Lab, focus
 <details>
 <summary><strong>Code Repositories</strong></summary>
 
+- **[specshiny](https://github.com/MarcusHarrisUConn/specshiny)** — Neuro-symbolic specification engine for dynamic Shiny UIs and AST-verified R/Quarto code synthesis ([Docs](https://marcusharrisphd.com/specshiny/) | [Manual PDF](https://marcusharrisphd.com/specshiny/specshiny-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/specshiny/specshiny-guide.pdf))
+- **[slurmpilot](https://github.com/MarcusHarrisUConn/slurmpilot)** — Empirical micro-pilot profiling, optimal SLURM array chunking, DAGs, and non-blocking Shiny compute offload ([Docs](https://marcusharrisphd.com/slurmpilot/) | [Manual PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf))
+- **[statci](https://github.com/MarcusHarrisUConn/statci)** — 20-rule AST statistical linter, Simulation-Based Calibration (SBC) fuzzing, manuscript auditing, and multiverse robustness suites ([Docs](https://marcusharrisphd.com/statci/) | [Manual PDF](https://marcusharrisphd.com/statci/statci-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/statci/statci-guide.pdf))
+- **[rcapsule](https://github.com/MarcusHarrisUConn/rcapsule)** — Multi-target Docker/Apptainer reproducibility capsules, CycloneDX 1.5 SBOMs, and SHA-256 verification certificates ([Docs](https://marcusharrisphd.com/rcapsule/) | [Manual PDF](https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf))
+- **[llmmetric](https://github.com/MarcusHarrisUConn/llmmetric)** — Psychometric validation (G/D-studies, DPF, temporal drift) and Prediction-Powered Inference (PPI/PPI++) for LLM-coded data ([Docs](https://marcusharrisphd.com/llmmetric/) | [Manual PDF](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf))
+- **[airgapllm](https://github.com/MarcusHarrisUConn/airgapllm)** — Verifiably offline local LLM workflows with deterministic PII redaction, `k`-anonymity checks, and IRB/HIPAA audit packets ([Docs](https://marcusharrisphd.com/airgapllm/) | [Manual PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf))
+- **[mlmr](https://github.com/MarcusHarrisUConn/mlmr)** — Interactive Shiny app and R toolkit for mixed-effects and multilevel models using `lme4` ([Docs](https://marcusharrisphd.com/mlmr/))
+- **[mcsimr](https://github.com/MarcusHarrisUConn/mcsimr)** — Local-first R package and Shiny workbench for reproducible Monte Carlo simulation studies
+- **[DSEMr](https://github.com/MarcusHarrisUConn/DSEMr)** — Dynamic structural equation modeling combining a `lavaan`-inspired syntax with a Rust numerical backend
+
 </details>
 
 <details>

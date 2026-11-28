@@ -335,6 +335,54 @@ a:focus {
   color: var(--accent) !important;
 }
 
+.navbar .dropdown-menu {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 12px 28px var(--shadow);
+  padding: 0.4rem 0;
+}
+
+.navbar .dropdown-item {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  padding: 0.45rem 1rem;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+  background: rgba(0, 242, 255, 0.12) !important;
+  color: var(--accent) !important;
+}
+
+html[data-theme="light"] .navbar .dropdown-item:hover,
+html[data-theme="light"] .navbar .dropdown-item:focus {
+  background: rgba(13, 141, 161, 0.12) !important;
+}
+
+.navbar .dropdown-divider {
+  border-top-color: var(--line);
+  opacity: 0.45;
+}
+
+.software-hex-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.software-hex {
+  width: 72px;
+  height: auto;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  flex-shrink: 0;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--mono);
   text-transform: uppercase;

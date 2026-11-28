@@ -14,8 +14,30 @@ website:
         text: Research
       - href: projects.qmd
         text: Current Projects
-      - href: software.qmd
-        text: Software
+      - text: Software
+        menu:
+          - text: All Software & PDFs
+            href: software.qmd
+          - text: "---"
+          - text: "specshiny — Dynamic Shiny UIs"
+            href: https://marcusharrisphd.com/specshiny/
+          - text: "slurmpilot — SLURM Cluster & Shiny Offload"
+            href: https://marcusharrisphd.com/slurmpilot/
+          - text: "statci — Statistical Verification & Auditing"
+            href: https://marcusharrisphd.com/statci/
+          - text: "rcapsule — Reproducibility Capsules"
+            href: https://marcusharrisphd.com/rcapsule/
+          - text: "llmmetric — Psychometric LLM Validation"
+            href: https://marcusharrisphd.com/llmmetric/
+          - text: "airgapllm — Offline Local LLM Workflows"
+            href: https://marcusharrisphd.com/airgapllm/
+          - text: "---"
+          - text: "mlmr — Multilevel Modeling"
+            href: https://marcusharrisphd.com/mlmr/
+          - text: "mcsimr — Monte Carlo Simulation"
+            href: https://github.com/MarcusHarrisUConn/mcsimr
+          - text: "DSEMr — Dynamic SEM"
+            href: https://github.com/MarcusHarrisUConn/DSEMr
       - href: cv.qmd
         text: CV
 
