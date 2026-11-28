@@ -10,15 +10,15 @@ by making computational workflows transparent, auditable, and reproducible.
 
 ## Package & Documentation Index
 
-| Package | Focus | Docs Site | Reference Manual | Field Guide | Source |
+| Package | Focus | Docs | Manual | Guide | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`specshiny`** | Neuro-symbolic study specs & dynamic Shiny UIs | [Website](https://marcusharrisphd.com/specshiny/) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-manual.pdf) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/specshiny) |
-| **`slurmpilot`** | Auto-profiling SLURM cluster orchestration & Shiny offload | [Website](https://marcusharrisphd.com/slurmpilot/) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/slurmpilot) |
-| **`statci`** | AST statistical linter, SBC fuzzing & manuscript auditing | [Website](https://marcusharrisphd.com/statci/) | [PDF](https://marcusharrisphd.com/statci/statci-manual.pdf) | [PDF](https://marcusharrisphd.com/statci/statci-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/statci) |
-| **`rcapsule`** | Multi-target containers, CycloneDX SBOM & verification | [Website](https://marcusharrisphd.com/rcapsule/) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/rcapsule) |
-| **`llmmetric`** | Psychometric validation (G/D-studies, DPF) & PPI++ | [Website](https://marcusharrisphd.com/llmmetric/) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/llmmetric) |
-| **`airgapllm`** | Verifiably offline IRB/HIPAA local LLM pipelines | [Website](https://marcusharrisphd.com/airgapllm/) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/airgapllm) |
-| **`mlmr`** | Mixed-effects and multilevel modeling with `lme4` | [Website](https://marcusharrisphd.com/mlmr/) | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mlmr) |
+| **`specshiny`** | Neuro-symbolic study specs & dynamic Shiny UIs | [Site](https://marcusharrisphd.com/specshiny/) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-manual.pdf) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/specshiny) |
+| **`slurmpilot`** | Auto-profiling SLURM cluster orchestration & Shiny offload | [Site](https://marcusharrisphd.com/slurmpilot/) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/slurmpilot) |
+| **`statci`** | AST statistical linter, SBC fuzzing & manuscript auditing | [Site](https://marcusharrisphd.com/statci/) | [PDF](https://marcusharrisphd.com/statci/statci-manual.pdf) | [PDF](https://marcusharrisphd.com/statci/statci-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/statci) |
+| **`rcapsule`** | Multi-target containers, CycloneDX SBOM & verification | [Site](https://marcusharrisphd.com/rcapsule/) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/rcapsule) |
+| **`llmmetric`** | Psychometric validation (G/D-studies, DPF) & PPI++ | [Site](https://marcusharrisphd.com/llmmetric/) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/llmmetric) |
+| **`airgapllm`** | Verifiably offline IRB/HIPAA local LLM pipelines | [Site](https://marcusharrisphd.com/airgapllm/) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/airgapllm) |
+| **`mlmr`** | Mixed-effects and multilevel modeling with `lme4` | [Site](https://marcusharrisphd.com/mlmr/) | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mlmr) |
 | **`mcsimr`** | Monte Carlo simulation workbench (`lavaan` / OLS) | — | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mcsimr) |
 | **`DSEMr`** | Dynamic structural equation modeling (Rust backend) | — | — | — | [GitHub](https://github.com/MarcusHarrisUConn/DSEMr) |
 

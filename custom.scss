@@ -419,6 +419,22 @@ code, pre {
   font-family: var(--mono);
 }
 
+:not(pre) > code {
+  background: rgba(0, 242, 255, 0.12);
+  color: var(--accent);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+}
+
+html[data-theme="light"] :not(pre) > code {
+  background: rgba(13, 141, 161, 0.1);
+  color: #095f6e;
+}
+
+table td a {
+  white-space: nowrap;
+}
+
 pre {
   background: rgba(0,0,0,0.4);
   border: 1px solid var(--line);
