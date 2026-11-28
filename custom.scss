@@ -419,17 +419,77 @@ code, pre {
   font-family: var(--mono);
 }
 
-:not(pre) > code {
-  background: rgba(0, 242, 255, 0.12);
-  color: var(--accent);
-  padding: 0.12rem 0.35rem;
+:not(pre) > code,
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode),
+th code:not(.sourceCode),
+dd code:not(.sourceCode) {
+  background-color: rgba(0, 242, 255, 0.14) !important;
+  color: #b8fbff !important;
+  border: 1px solid rgba(0, 242, 255, 0.32);
+  padding: 0.12rem 0.38rem;
   border-radius: 4px;
+  text-shadow: none;
 }
 
-html[data-theme="light"] :not(pre) > code {
-  background: rgba(13, 141, 161, 0.1);
-  color: #095f6e;
+html[data-theme="light"] :not(pre) > code,
+html[data-theme="light"] p code:not(.sourceCode),
+html[data-theme="light"] li code:not(.sourceCode),
+html[data-theme="light"] td code:not(.sourceCode),
+html[data-theme="light"] th code:not(.sourceCode),
+html[data-theme="light"] dd code:not(.sourceCode) {
+  background-color: #e6f3f5 !important;
+  color: #074e5c !important;
+  border: 1px solid rgba(13, 141, 161, 0.25);
+  text-shadow: none;
 }
+
+div.sourceCode {
+  background-color: rgba(0, 11, 26, 0.72) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+}
+
+div.sourceCode pre.sourceCode {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #e8f6ff;
+  text-shadow: none;
+}
+
+div.sourceCode code.sourceCode {
+  background-color: transparent !important;
+  color: #e8f6ff;
+  text-shadow: none;
+}
+
+div.sourceCode code.sourceCode span.fu { color: #6fffe9; }
+div.sourceCode code.sourceCode span.st { color: #ffd166; }
+div.sourceCode code.sourceCode span.co { color: #8db6c7; }
+div.sourceCode code.sourceCode span.dv,
+div.sourceCode code.sourceCode span.fl { color: #ff9f7f; }
+div.sourceCode code.sourceCode span.at,
+div.sourceCode code.sourceCode span.sc { color: #a8dadc; }
+
+html[data-theme="light"] div.sourceCode {
+  background-color: #f4f8f9 !important;
+  border: 1px solid #c6d7dc !important;
+}
+
+html[data-theme="light"] div.sourceCode pre.sourceCode,
+html[data-theme="light"] div.sourceCode code.sourceCode {
+  color: #102130;
+}
+
+html[data-theme="light"] div.sourceCode code.sourceCode span.fu { color: #0b6e7f; }
+html[data-theme="light"] div.sourceCode code.sourceCode span.st { color: #8a4b08; }
+html[data-theme="light"] div.sourceCode code.sourceCode span.co { color: #526a75; }
+html[data-theme="light"] div.sourceCode code.sourceCode span.dv,
+html[data-theme="light"] div.sourceCode code.sourceCode span.fl { color: #9b2226; }
+html[data-theme="light"] div.sourceCode code.sourceCode span.at,
+html[data-theme="light"] div.sourceCode code.sourceCode span.sc { color: #1d4e63; }
 
 table td a {
   white-space: nowrap;
