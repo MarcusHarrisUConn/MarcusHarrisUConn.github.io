@@ -222,13 +222,13 @@ mcsimr::use_mcsimr_app()
 
 `DSEMr` is an open-source R package and interactive Shiny studio for Bayesian
 **Dynamic Structural Equation Modeling (DSEM)** of intensive longitudinal and
-time-series data. It pairs a unified canonical model representation — accepting
-both extended `lavaan` formulas and section-based SEM scripts — with an
-offline-vendored compiled **Rust** numerical engine (`extendr`) and an R
-reference implementation.
+time-series data. It accepts both extended `lavaan` formulas and section-based
+SEM scripts, compiling them into a unified model representation estimated with
+an offline-vendored compiled **Rust** numerical engine (`extendr`) alongside an
+R reference implementation.
 
 Supported model families span single-level AR/VAR, residual dynamic (`RDSEM`),
-continuous-time Ornstein–Uhlenbeck (`dsem_ct()`), dynamic CFA/WNFS, binary and
+continuous-time Ornstein-Uhlenbeck (`dsem_ct()`), dynamic CFA/WNFS, binary and
 ordinal probit, and Tobit censored models; two-level location-scale, exact
 collapsed `ARMA(1,1)`, random residual covariance (`logvf`), and multivariate
 dynamic models; three-level `DSEM3` with simultaneous block Gibbs sampling and
