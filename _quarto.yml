@@ -37,7 +37,7 @@ website:
           - text: "mcsimr — Monte Carlo Simulation"
             href: https://github.com/MarcusHarrisUConn/mcsimr
           - text: "DSEMr — Dynamic SEM"
-            href: https://github.com/MarcusHarrisUConn/DSEMr
+            href: https://marcusharrisphd.com/DSEMr/
       - href: cv.qmd
         text: CV
 

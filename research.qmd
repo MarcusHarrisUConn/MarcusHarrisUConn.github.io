@@ -47,7 +47,7 @@ I lead the ReproducibiliBuddy team's code review efforts within ACORN Lab, focus
 - **[airgapllm](https://github.com/MarcusHarrisUConn/airgapllm)** — Verifiably offline local LLM workflows with deterministic PII redaction, `k`-anonymity checks, and IRB/HIPAA audit packets ([Docs](https://marcusharrisphd.com/airgapllm/) | [Manual PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [Guide PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf))
 - **[mlmr](https://github.com/MarcusHarrisUConn/mlmr)** — Interactive Shiny app and R toolkit for mixed-effects and multilevel models using `lme4` ([Docs](https://marcusharrisphd.com/mlmr/))
 - **[mcsimr](https://github.com/MarcusHarrisUConn/mcsimr)** — Local-first R package and Shiny workbench for reproducible Monte Carlo simulation studies
-- **[DSEMr](https://github.com/MarcusHarrisUConn/DSEMr)** — Dynamic structural equation modeling combining a `lavaan`-inspired syntax with a Rust numerical backend
+- **[DSEMr](https://github.com/MarcusHarrisUConn/DSEMr)** — Bayesian dynamic structural equation modeling with an offline-vendored Rust numerical engine, unified `lavaan`/section-based syntax, and an interactive Shiny studio ([Docs](https://marcusharrisphd.com/DSEMr/) | [Manual PDF](https://marcusharrisphd.com/DSEMr/DSEMr-manual.pdf) | [Math Spec PDF](https://marcusharrisphd.com/DSEMr/DSEMr-Mathematical-Specification.pdf))
 
 </details>
 

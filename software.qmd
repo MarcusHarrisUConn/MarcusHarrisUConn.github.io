@@ -20,7 +20,7 @@ by making computational workflows transparent, auditable, and reproducible.
 | **`airgapllm`** | Verifiably offline IRB/HIPAA local LLM pipelines | [Site](https://marcusharrisphd.com/airgapllm/) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/airgapllm) |
 | **`mlmr`** | Mixed-effects and multilevel modeling with `lme4` | [Site](https://marcusharrisphd.com/mlmr/) | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mlmr) |
 | **`mcsimr`** | Monte Carlo simulation workbench (`lavaan` / OLS) | — | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mcsimr) |
-| **`DSEMr`** | Dynamic structural equation modeling (Rust backend) | — | — | — | [GitHub](https://github.com/MarcusHarrisUConn/DSEMr) |
+| **`DSEMr`** | Bayesian dynamic structural equation modeling (Rust backend) | [Site](https://marcusharrisphd.com/DSEMr/) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-manual.pdf) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-Mathematical-Specification.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/DSEMr) |
 
 ---
 
@@ -215,27 +215,39 @@ mcsimr::use_mcsimr_app()
 
 ## DSEMr
 
-*Dynamic structural equation modeling | Experimental foundation release*
+<div class="software-hex-wrap">
+<img src="assets/logos/DSEMr.png" alt="DSEMr hex logo" class="software-hex" />
+<div><em>Bayesian Dynamic Structural Equation Modeling (Rust backend &amp; Shiny studio) | v0.1.0 (CRAN-ready)</em></div>
+</div>
 
-`DSEMr` is an R package under active development for dynamic structural
-equation modeling. It aims to support transparent, reproducible workflows for
-studying time-series relations within people and variation across people,
-including methodological research and Monte Carlo studies.
+`DSEMr` is an open-source R package and interactive Shiny studio for Bayesian
+**Dynamic Structural Equation Modeling (DSEM)** of intensive longitudinal and
+time-series data. It pairs a unified canonical model representation — accepting
+both extended `lavaan` formulas and section-based SEM scripts — with an
+offline-vendored compiled **Rust** numerical engine (`extendr`) and an R
+reference implementation.
 
-The current estimation scope covers Gaussian AR(1) models for a single time
-series, with optional contemporaneous covariates, and an experimental two-level
-Gaussian AR(1) model using an R reference engine. The package combines a
-`lavaan`-inspired model language with a Rust numerical backend. Broader latent,
-categorical, and other DSEM model families remain development targets; this
-release is not a general replacement for Mplus.
+Supported model families span single-level AR/VAR, residual dynamic (`RDSEM`),
+continuous-time Ornstein–Uhlenbeck (`dsem_ct()`), dynamic CFA/WNFS, binary and
+ordinal probit, and Tobit censored models; two-level location-scale, exact
+collapsed `ARMA(1,1)`, random residual covariance (`logvf`), and multivariate
+dynamic models; three-level `DSEM3` with simultaneous block Gibbs sampling and
+Level-2 autoregression; and cross-classified dynamic models with random factor
+loadings. Built-in workflows include `TINTERVAL` grid alignment, cluster-averaged
+and cluster-specific `STDYX`/`STDY`/`STD`, Bayesian $R^2$, posterior partial
+correlations, derived parameter and joint Wald tests, discrete and
+continuous-time impulse response functions, `DIC`/`pD` comparison, APA 7th
+Edition tables, automatic LaTeX equations, SVG/Mermaid path diagrams,
+deterministic Monte Carlo studies, and the 5-tab interactive Shiny studio
+(`run_dsemr()`).
 
-- [View the GitHub repository and documentation](https://github.com/MarcusHarrisUConn/DSEMr)
-- [View the current model support and validation roadmap](https://github.com/MarcusHarrisUConn/DSEMr/blob/main/docs/PARITY.md)
-- [Report issues or give feedback](https://github.com/MarcusHarrisUConn/DSEMr/issues)
+- [Open the DSEMr documentation site](https://marcusharrisphd.com/DSEMr/)
+- [Download Reference Manual (PDF)](https://marcusharrisphd.com/DSEMr/DSEMr-manual.pdf) | [Download Mathematical Specification (PDF)](https://marcusharrisphd.com/DSEMr/DSEMr-Mathematical-Specification.pdf) | [Download Validation Report (PDF)](https://marcusharrisphd.com/DSEMr/DSEMr-Validation-Benchmark-Report.pdf)
+- [View the GitHub repository](https://github.com/MarcusHarrisUConn/DSEMr) | [Report issues](https://github.com/MarcusHarrisUConn/DSEMr/issues)
 
-Source installation requires R 4.2 or later and a Rust toolchain with Cargo.
+Source installation requires R 4.2 or later and a Rust toolchain (`rustc` / `cargo` >= 1.71.0).
 
 ```r
-install.packages("remotes")
-remotes::install_github("MarcusHarrisUConn/DSEMr")
+pak::pak("MarcusHarrisUConn/DSEMr")
+DSEMr::run_dsemr()
 ```
