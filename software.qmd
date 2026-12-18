@@ -19,7 +19,7 @@ by making computational workflows transparent, auditable, and reproducible.
 | **`llmmetric`** | Psychometric validation (G/D-studies, DPF) & PPI++ | [Site](https://marcusharrisphd.com/llmmetric/) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/llmmetric) |
 | **`airgapllm`** | Verifiably offline IRB/HIPAA local LLM pipelines | [Site](https://marcusharrisphd.com/airgapllm/) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/airgapllm) |
 | **`mlmr`** | Mixed-effects and multilevel modeling with `lme4` | [Site](https://marcusharrisphd.com/mlmr/) | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mlmr) |
-| **`mcsimr`** | Monte Carlo simulation workbench (`lavaan` / OLS) | — | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mcsimr) |
+| **`mcsimr`** | Monte Carlo simulation workbench (`lavaan`, OLS, and custom models) | [Site](https://marcusharrisphd.com/mcsimr/) | [PDF](https://marcusharrisphd.com/mcsimr/pdf/mcsimr-manual.pdf) | [PDF](https://marcusharrisphd.com/mcsimr/pdf/getting-started.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/mcsimr) |
 | **`DSEMr`** | Bayesian dynamic structural equation modeling (Rust backend) | [Site](https://marcusharrisphd.com/DSEMr/) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-manual.pdf) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-Mathematical-Specification.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/DSEMr) |
 
 ---
@@ -190,26 +190,35 @@ mlmr::run_mlmr()
 
 ## mcsimr
 
-*Monte Carlo simulation design and reporting | Early development*
+<div class="software-hex-wrap">
+<img src="assets/logos/mcsimr.png" alt="mcsimr hex logo" class="software-hex" />
+<div><em>Monte Carlo simulation design, execution, and reporting workbench | v0.1.0 (CRAN-ready)</em></div>
+</div>
 
-`mcsimr` is an R package and Shiny workbench for designing, running, and
-reporting Monte Carlo simulation studies in the social and behavioral sciences.
-Its main focus is structural equation modeling with `lavaan`, with OLS
-regression available as a simpler starting point.
+`mcsimr` is an open-source R package and interactive Shiny workbench for
+planning, running, and reporting Monte Carlo simulation studies. Designs are
+stored as explicit specification objects for ordinary least squares regression,
+continuous and ordinal structural equation models fitted with `lavaan`, and
+user-defined R models including paired multi-model comparisons (with built-in
+templates for IRT versus SEM, mixture models versus machine learning
+classification, reliability estimation, multilevel variance decomposition,
+location-scale regression, and ordinal logistic regression).
 
-Researchers can vary population parameters, sample sizes, estimators,
-missing-data mechanisms, and distributional conditions, then examine
-performance measures such as bias, coverage, power, and convergence.
-The workflow supports reproducible R code, parallel execution, checkpoints,
-and Quarto exports with tables, figures, and reporting materials. The package
-is under active development, and its API may evolve.
+Researchers can vary crossed and coupled conditions for sample size, competing
+fitted models, estimators, ordered categories, population parameters,
+missing-data mechanisms, nonnormality, model misspecification, and multiple
+groups. Runs support parallel workers, resumable checkpoints, and cluster
+sharding with identical results across worker counts, and export Morris-style
+performance summaries with Monte Carlo standard errors, APA tables, figures,
+methods text, standalone R scripts, reproducibility manifests, and rerunnable
+Quarto projects.
 
-- [View the GitHub repository and documentation](https://github.com/MarcusHarrisUConn/mcsimr)
-- [Report issues or give feedback](https://github.com/MarcusHarrisUConn/mcsimr/issues)
+- [Open the mcsimr documentation site](https://marcusharrisphd.com/mcsimr/)
+- [Download Reference Manual (PDF)](https://marcusharrisphd.com/mcsimr/pdf/mcsimr-manual.pdf) | [Download Getting Started Guide (PDF)](https://marcusharrisphd.com/mcsimr/pdf/getting-started.pdf) | [Download Custom Models Guide (PDF)](https://marcusharrisphd.com/mcsimr/pdf/custom-models.pdf)
+- [View the GitHub repository](https://github.com/MarcusHarrisUConn/mcsimr) | [Report issues](https://github.com/MarcusHarrisUConn/mcsimr/issues)
 
 ```r
-install.packages("remotes")
-remotes::install_github("MarcusHarrisUConn/mcsimr")
+pak::pak("MarcusHarrisUConn/mcsimr")
 mcsimr::use_mcsimr_app()
 ```
 

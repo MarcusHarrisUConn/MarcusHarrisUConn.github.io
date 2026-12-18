@@ -35,7 +35,7 @@ website:
           - text: "mlmr — Multilevel Modeling"
             href: https://marcusharrisphd.com/mlmr/
           - text: "mcsimr — Monte Carlo Simulation"
-            href: https://github.com/MarcusHarrisUConn/mcsimr
+            href: https://marcusharrisphd.com/mcsimr/
           - text: "DSEMr — Dynamic SEM"
             href: https://marcusharrisphd.com/DSEMr/
       - href: cv.qmd

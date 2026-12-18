@@ -219,7 +219,7 @@ window.Quarto = {
  <span class="dropdown-text">mlmr — Multilevel Modeling</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://github.com/MarcusHarrisUConn/mcsimr">
+    <a class="dropdown-item" href="https://marcusharrisphd.com/mcsimr/">
  <span class="dropdown-text">mcsimr — Monte Carlo Simulation</span></a>
   </li>  
         <li>
@@ -356,10 +356,10 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong><code>mcsimr</code></strong></td>
-<td style="text-align: left;">Monte Carlo simulation workbench (<code>lavaan</code> / OLS)</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">Monte Carlo simulation workbench (<code>lavaan</code>, OLS, and custom models)</td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/mcsimr/">Site</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/mcsimr/pdf/mcsimr-manual.pdf">PDF</a></td>
+<td style="text-align: left;"><a href="https://marcusharrisphd.com/mcsimr/pdf/getting-started.pdf">PDF</a></td>
 <td style="text-align: left;"><a href="https://github.com/MarcusHarrisUConn/mcsimr">GitHub</a></td>
 </tr>
 <tr class="odd">
@@ -488,16 +488,21 @@ window.Quarto = {
 </section>
 <section id="mcsimr" class="level2">
 <h2 class="anchored" data-anchor-id="mcsimr">mcsimr</h2>
-<p><em>Monte Carlo simulation design and reporting | Early development</em></p>
-<p><code>mcsimr</code> is an R package and Shiny workbench for designing, running, and reporting Monte Carlo simulation studies in the social and behavioral sciences. Its main focus is structural equation modeling with <code>lavaan</code>, with OLS regression available as a simpler starting point.</p>
-<p>Researchers can vary population parameters, sample sizes, estimators, missing-data mechanisms, and distributional conditions, then examine performance measures such as bias, coverage, power, and convergence. The workflow supports reproducible R code, parallel execution, checkpoints, and Quarto exports with tables, figures, and reporting materials. The package is under active development, and its API may evolve.</p>
+<div class="software-hex-wrap">
+<img src="assets/logos/mcsimr.png" alt="mcsimr hex logo" class="software-hex">
+<div>
+<em>Monte Carlo simulation design, execution, and reporting workbench | v0.1.0 (CRAN-ready)</em>
+</div>
+</div>
+<p><code>mcsimr</code> is an open-source R package and interactive Shiny workbench for planning, running, and reporting Monte Carlo simulation studies. Designs are stored as explicit specification objects for ordinary least squares regression, continuous and ordinal structural equation models fitted with <code>lavaan</code>, and user-defined R models including paired multi-model comparisons (with built-in templates for IRT versus SEM, mixture models versus machine learning classification, reliability estimation, multilevel variance decomposition, location-scale regression, and ordinal logistic regression).</p>
+<p>Researchers can vary crossed and coupled conditions for sample size, competing fitted models, estimators, ordered categories, population parameters, missing-data mechanisms, nonnormality, model misspecification, and multiple groups. Runs support parallel workers, resumable checkpoints, and cluster sharding with identical results across worker counts, and export Morris-style performance summaries with Monte Carlo standard errors, APA tables, figures, methods text, standalone R scripts, reproducibility manifests, and rerunnable Quarto projects.</p>
 <ul>
-<li><a href="https://github.com/MarcusHarrisUConn/mcsimr">View the GitHub repository and documentation</a></li>
-<li><a href="https://github.com/MarcusHarrisUConn/mcsimr/issues">Report issues or give feedback</a></li>
+<li><a href="https://marcusharrisphd.com/mcsimr/">Open the mcsimr documentation site</a></li>
+<li><a href="https://marcusharrisphd.com/mcsimr/pdf/mcsimr-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/mcsimr/pdf/getting-started.pdf">Download Getting Started Guide (PDF)</a> | <a href="https://marcusharrisphd.com/mcsimr/pdf/custom-models.pdf">Download Custom Models Guide (PDF)</a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/mcsimr">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/mcsimr/issues">Report issues</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"MarcusHarrisUConn/mcsimr"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>mcsimr<span class="sc">::</span><span class="fu">use_mcsimr_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/mcsimr"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>mcsimr<span class="sc">::</span><span class="fu">use_mcsimr_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="dsemr" class="level2">
 <h2 class="anchored" data-anchor-id="dsemr">DSEMr</h2>
