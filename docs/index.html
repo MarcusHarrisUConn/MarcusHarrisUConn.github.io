@@ -249,6 +249,39 @@ ul.task-list li input[type="checkbox"] {
   </span>
 </button>
 
+<div class="workstation">
+  <section class="instrument" hidden="" aria-labelledby="instrument-title">
+    <div class="instrument-bar">
+      <span>MH-01 / <strong id="instrument-title"></strong></span>
+      <button type="button" title="Close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="refinery">
+      <div class="readout"><span>Two-tailed · α = .05 · |z| ≥ 1.96</span><span class="score" role="status"></span>
+        <button type="button" title="New sample" aria-label="New sample"><i class="bi bi-arrow-clockwise"></i></button>
+      </div>
+      <div class="samples"></div>
+      <progress max="6" value="0" aria-label="Outliers identified"></progress>
+      <div class="motto">The work is mysterious and important.</div>
+    </div>
+    <div class="wellness-session" hidden="">
+      <div>Department of Research Wellness</div>
+      <p class="fact" role="status"></p>
+      <p>Please try to enjoy each fact equally.</p>
+      <button type="button" class="next-fact">Receive next fact <i class="bi bi-arrow-right"></i></button>
+    </div>
+  </section>
+  <button type="button" class="standby" hidden="" aria-label="Wake monitor" title="Wake monitor">
+    <span class="clock-track"><time></time></span>
+  </button>
+  <div class="console-strip">
+    <span class="machine-id" aria-hidden="true">MH-01</span>
+    <span class="vents"></span>
+    <button type="button" class="refine" title="Data refinement" aria-label="Data refinement" aria-pressed="false"><i class="bi bi-grid-3x3-gap"></i></button>
+    <button type="button" class="wellness" title="Wellness session" aria-label="Wellness session" aria-pressed="false"><i class="bi bi-heart-pulse"></i></button>
+    <span class="lamp"></span>
+    <button type="button" class="power" title="Sleep monitor" aria-label="Sleep monitor"><i class="bi bi-power"></i></button>
+  </div>
+</div>
 <script>
   (function () {
     var storageKey = "site-theme";
@@ -286,6 +319,154 @@ ul.task-list li input[type="checkbox"] {
       }
 
       document.querySelector(".navbar-container")?.append(button);
+      const monitor = document.querySelector(".workstation");
+      // Keep the wake controls outside the content made inert during standby.
+      document.body.append(monitor);
+      const panel = monitor.querySelector(".instrument");
+      const refine = monitor.querySelector(".refine");
+      const wellness = monitor.querySelector(".wellness");
+      const power = monitor.querySelector(".power");
+      const standby = monitor.querySelector(".standby");
+      const clock = standby.querySelector("time");
+      const grid = panel.querySelector(".samples");
+      const score = panel.querySelector(".score");
+      const progress = panel.querySelector("progress");
+      function sample() {
+        let misses = 0;
+        progress.value = 0;
+        score.textContent = "0 / 6 flagged";
+        grid.replaceChildren();
+        const targets = new Set();
+        while (targets.size < 6) targets.add(Math.floor(Math.random() * 32));
+        for (let i = 0; i < 32; i++) {
+          const cell = document.createElement("button");
+          const target = targets.has(i);
+          const magnitude = target ? 196 + Math.floor(Math.random()*140) : Math.floor(Math.random()*196);
+          cell.textContent = (Math.random() < .5 ? "-" : "+") + (magnitude/100).toFixed(2);
+          cell.onclick = () => {
+            cell.disabled = true;
+            cell.className = target ? "hit" : "miss";
+            cell.textContent = target ? "✓" : "×";
+            if (target) progress.value++;
+            else misses++;
+            score.textContent = progress.value + " / 6 flagged · " + misses + " errors";
+            if (progress.value === 6) {
+              score.textContent = "Complete · " + (32 - misses) + "/32 correct";
+              for (const item of grid.children) item.disabled = true;
+              panel.querySelector(".readout button").focus({preventScroll:true});
+            }
+          };
+          grid.append(cell);
+        }
+      }
+      panel.querySelector(".readout button").onclick = sample;
+
+      const facts = [
+        "Your outie understands that statistical significance is not practical significance.",
+        "Your outie has never described a p-value of .051 as a personal betrayal.",
+        "Your outie reports the size of the effect, even when it is very small.",
+        "Your outie has read the warning messages. All seventeen were the same.",
+        "Your outie knows which version of R produced Table 3.",
+        "Your outie once reproduced a figure on a colleague’s computer. The colleague was present.",
+        "Your outie has a working relationship with uncertainty.",
+        "Your outie can explain what a one-point difference means on the scale.",
+        "Your outie knows that a reliable measure can measure the wrong thing.",
+        "Your outie has considered what the participants thought the question meant.",
+        "Your outie checks the scoring key before proposing a new factor.",
+        "Your outie has correctly identified an item that was reverse-scored twice.",
+        "Your outie knows why the sample size changes between Tables 1 and 2.",
+        "Your outie has never mistaken a missing value for a zero.",
+        "Your outie asks who is missing from the data, and why.",
+        "Your outie keeps the raw data exactly as they found them.",
+        "Your outie has documented the reason for excluding observation 47.",
+        "Your outie has never deleted a case for being interesting.",
+        "Your outie decided when to stop collecting data before collecting data.",
+        "Your outie labels exploratory analyses as exploratory. They are still allowed to be interesting.",
+        "Your outie has disclosed a deviation from the preregistration. The study continued.",
+        "Your outie once wrote a hypothesis that could be wrong.",
+        "Your outie knows that a larger sample can estimate a biased result with great precision.",
+        "Your outie checks whether the model converged before admiring the coefficients.",
+        "Your outie counts the simulation runs that failed.",
+        "Your outie reports the Monte Carlo error of the Monte Carlo study.",
+        "Your outie has set a random seed and recorded where it was planted.",
+        "Your outie has run the entire script in a fresh session.",
+        "Your outie can regenerate every number in the abstract.",
+        "Your outie wrote a README for a stranger. Six months later, they were that stranger.",
+        "Your outie knows which file is final without consulting the filename.",
+        "Your outie has verified that the article cited by the chatbot exists.",
+        "Your outie has also verified that the article says what the chatbot said it says.",
+        "Your outie has found a coding error and informed the coauthors before lunch.",
+        "Your outie distinguishes a successful replication of the code from a successful test of the theory.",
+        "Your outie knows that the unit of analysis has feelings about being counted twice.",
+      ];
+      const fact = panel.querySelector(".fact");
+      let remaining = [];
+      function nextFact() {
+        if (!remaining.length) remaining = facts.slice();
+        let index;
+        do {
+          index = Math.floor(Math.random() * remaining.length);
+        } while (remaining[index] === fact.textContent);
+        fact.textContent = remaining.splice(index, 1)[0];
+      }
+      panel.querySelector(".next-fact").onclick = nextFact;
+      function lockPage(active) {
+        for (const element of document.querySelectorAll("#quarto-header, #quarto-content")) {
+          element.inert = active;
+        }
+      }
+      let currentTool;
+      function showTool(tool) {
+        const previous = currentTool;
+        currentTool = tool;
+        panel.hidden = !tool;
+        lockPage(!!tool);
+        for (const control of [refine, wellness]) control.setAttribute("aria-pressed", control === tool);
+        if (!tool) return previous?.focus({preventScroll:true});
+        panel.querySelector("strong").textContent = tool.title;
+        panel.querySelector(".refinery").hidden = tool !== refine;
+        panel.querySelector(".wellness-session").hidden = tool !== wellness;
+        if (tool === refine && !grid.children.length) sample();
+        if (tool === wellness) nextFact();
+        panel.querySelector("button").focus({preventScroll:true});
+      }
+      for (const control of [refine, wellness]) {
+        control.onclick = () => showTool(currentTool === control ? null : control);
+      }
+      panel.querySelector("button").onclick = () => showTool(null);
+
+      let timer;
+      function tick() {
+        clock.textContent = new Date().toLocaleTimeString("en-US", {hour12:true});
+      }
+      function sleep(active) {
+        standby.hidden = !active;
+        refine.disabled = wellness.disabled = active;
+        panel.hidden = active || !currentTool;
+        power.title = active ? "Wake monitor" : "Sleep monitor";
+        power.setAttribute("aria-label", power.title);
+        lockPage(active || !!currentTool);
+        if (active) {
+          tick();
+          timer = setInterval(tick, 1000);
+          standby.focus({preventScroll:true});
+        } else {
+          clearInterval(timer);
+          power.focus({preventScroll:true});
+        }
+      }
+      power.onclick = () => sleep(standby.hidden);
+      standby.onclick = () => sleep(false);
+      document.addEventListener("keydown", event => {
+        if (standby.hidden && currentTool && event.key === "Escape") showTool(null);
+        if (standby.hidden || event.metaKey || event.ctrlKey || event.altKey) return;
+        event.preventDefault();
+        sleep(false);
+      }, true);
+      window.addEventListener("resize", () => {
+        if (!standby.hidden && !monitor.offsetWidth) sleep(false);
+        if (currentTool && !monitor.offsetWidth) showTool(null);
+      });
       const records = {
         index: "01 / Personnel Record",
         research: "02 / Computational Credibility Division",

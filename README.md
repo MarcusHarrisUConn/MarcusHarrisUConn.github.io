@@ -3,7 +3,7 @@
 This repository contains the source for my academic website, built with **Quarto** and hosted on **GitHub Pages**. The site is designed to be reproducible, easy to update, and easy for others to fork as a template.
 
 ## What This Site Is
-- A personal academic website (homepage, research, CV, essays).
+- A personal academic website (homepage, research, projects, software, CV).
 - A reproducible Quarto project that renders to a static site.
 - Hosted via GitHub Pages from the `docs/` folder.
 - Published on a custom domain: `MarcusHarrisPhD.com`
@@ -23,8 +23,8 @@ GitHub Pages serves the contents of `docs/`, ensuring the live site matches the 
 - `index.qmd` - homepage with hero section and headshot.
 - `research.qmd` - research page with collapsible sections.
 - `cv.qmd` - CV page (PDF embed).
-- `essays.qmd` - listing page for essays.
-- `essays/` - individual essay posts.
+- `projects.qmd` - current research projects.
+- `software.qmd` - software and documentation links.
 - `assets/` - images and PDFs.
 - `theme-head.html` - applies the stored theme before page render.
 - `theme-toggle.html` - adds the Innie / Outie theme toggle.
@@ -41,22 +41,6 @@ GitHub Pages serves the contents of `docs/`, ensuring the live site matches the 
    ```powershell
    quarto preview
    ```
-
-## Add a New Essay
-Create a new file in `essays/` (Quarto or Markdown):
-
-```markdown
----
-title: "My Essay Title"
-date: 2026-03-13
-description: "One-sentence summary."
-categories: [measurement, meta-research]
----
-
-Your essay content here...
-```
-
-The essays page (`essays.qmd`) automatically lists all posts in `essays/` when you re-render.
 
 ## Update the CV
 Replace `assets/CV.pdf` with your latest CV and re-render:

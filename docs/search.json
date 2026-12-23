@@ -42,20 +42,6 @@
     "text": "Research Activities\nReproducibiliBuddy Team (ACORN Lab)\n\nI lead the ReproducibiliBuddy team’s code review efforts within ACORN Lab, focusing on reproducible workflows, evaluation rubrics, and practical guidance for transparent computational research.\n\n\nPublications\n\n\nHarris, M.A., & McCoach, D.B. (2025). Classify with Caution: An illustrative Example Using Mixture Models and Machine Learning. Journal of Research in Personality.\n\n\n\n\nPreprints\n\n\n\n\nCode Repositories\n\n\nspecshiny — Neuro-symbolic specification engine for dynamic Shiny UIs and AST-verified R/Quarto code synthesis (Docs | Manual PDF | Guide PDF)\nslurmpilot — Empirical micro-pilot profiling, optimal SLURM array chunking, DAGs, and non-blocking Shiny compute offload (Docs | Manual PDF | Guide PDF)\nstatci — 20-rule AST statistical linter, Simulation-Based Calibration (SBC) fuzzing, manuscript auditing, and multiverse robustness suites (Docs | Manual PDF | Guide PDF)\nrcapsule — Multi-target Docker/Apptainer reproducibility capsules, CycloneDX 1.5 SBOMs, and SHA-256 verification certificates (Docs | Manual PDF | Guide PDF)\nllmmetric — Psychometric validation (G/D-studies, DPF, temporal drift) and Prediction-Powered Inference (PPI/PPI++) for LLM-coded data (Docs | Manual PDF | Guide PDF)\nairgapllm — Verifiably offline local LLM workflows with deterministic PII redaction, k-anonymity checks, and IRB/HIPAA audit packets (Docs | Manual PDF | Guide PDF)\nmlmr — Interactive Shiny app and R toolkit for mixed-effects and multilevel models using lme4 (Docs)\nmcsimr — Local-first R package and Shiny workbench for reproducible Monte Carlo simulation studies (Docs | Manual PDF | Guide PDF)\nDSEMr — Bayesian dynamic structural equation modeling with an offline-vendored Rust numerical engine, unified lavaan/section-based syntax, and an interactive Shiny studio (Docs | Manual PDF | Math Spec PDF)\n\n\n\n\nPosters\n\n\n\n\nTalks\n\n\nHarris, M.A. (2025). Open Science Conversations – Fall 2025 Brown Bag. University of Connecticut Language and Cognition Psychology program, Storrs, CT."
   },
   {
-    "objectID": "essays/measurement-infrastructure.html",
-    "href": "essays/measurement-infrastructure.html",
-    "title": "On Measurement as Infrastructure",
-    "section": "",
-    "text": "Measurement is not a sidebar to science - it is the infrastructure that makes discovery legible. When we get measurement wrong, we silently corrupt every downstream inference.\nThis essay outlines a pragmatic view of measurement: treat it as a public good, document its assumptions, and design it for reuse."
-  },
-  {
-    "objectID": "essays.html",
-    "href": "essays.html",
-    "title": "Essays",
-    "section": "",
-    "text": "Short essays on measurement, methods, and the craft of research.\n\n\n\n\n\n\n\n\n\nOn Measurement as Infrastructure\n\n\n\nmeasurement\n\nmeta-research\n\n\n\nWhy measurement theory is the hidden scaffolding of empirical science.\n\n\n\n\n\nMar 12, 2026\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Marcus Harris",
