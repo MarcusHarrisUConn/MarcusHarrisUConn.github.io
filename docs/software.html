@@ -271,14 +271,14 @@ window.Quarto = {
 <p>Open-source R packages for <a href="./research.html#computational-credibility">Computational Credibility</a>.</p>
 <div class="packages">
 <div id="specshiny" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/specshiny/" aria-label="specshiny documentation"><img src="assets/logos/specshiny.png" alt=""><div><h2 class="no-anchor">specshiny</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/specshiny/" aria-label="specshiny documentation"><img src="assets/logos/specshiny.png" alt=""><div><h2 class="no-anchor">specshiny</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Turn study descriptions into interactive Shiny controls and reproducible R scripts.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/specshiny/">Docs</a><a href="https://github.com/MarcusHarrisUConn/specshiny">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>specshiny</code> breaks the flexibility-vs.-accessibility trade-off in statistical Shiny apps. It compiles natural-language study descriptions into a strictly schema-validated intermediate representation (IR), dynamically synthesizes minimal <code>bslib</code>/Shiny controls with bidirectional synchronization, Undo/Redo history, and visual diffs, and deterministically compiles AST-verified R scripts, Quarto reports, and reproducible study bundles without evaluating untrusted LLM output.</p>
+<p><code>specshiny</code> breaks the flexibility-vs.-accessibility trade-off in statistical Shiny apps. It compiles natural-language study descriptions across 1-level, 2-level, and 3-level multilevel models (including Poisson count GLMMs) into a strictly schema-validated intermediate representation (IR), dynamically synthesizes minimal <code>bslib</code>/Shiny controls with bidirectional synchronization, live preview power curves, Undo/Redo history, and visual diffs, and deterministically compiles AST-verified R scripts, Quarto reports, and reproducible study bundles without evaluating untrusted LLM output.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/specshiny/">Open the specshiny documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/specshiny/specshiny-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/specshiny/specshiny-guide.pdf">Download Architecture &amp; Field Guide (PDF)</a></li>
@@ -289,14 +289,14 @@ Installation &amp; details
 </details>
 </div>
 <div id="slurmpilot" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/slurmpilot/" aria-label="slurmpilot documentation"><img src="assets/logos/slurmpilot.png" alt=""><div><h2 class="no-anchor">slurmpilot</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/slurmpilot/" aria-label="slurmpilot documentation"><img src="assets/logos/slurmpilot.png" alt=""><div><h2 class="no-anchor">slurmpilot</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Estimate computing needs and manage R jobs on SLURM clusters.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/slurmpilot/">Docs</a><a href="https://github.com/MarcusHarrisUConn/slurmpilot">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>slurmpilot</code> eliminates manual SLURM scripting, blind <code>--mem</code>/<code>--time</code> guessing, and frozen Shiny servers for compute-heavy R workflows. It runs empirical micro-pilots in isolated child processes to measure true peak RSS and runtime, auto-computes optimal SLURM array chunking and Apptainer recipes, orchestrates single-stage and multi-stage job DAGs with atomic SHA-256 checkpoints and surgical retries, and ships drop-in non-blocking <code>bslib</code>/Shiny telemetry modules.</p>
+<p><code>slurmpilot</code> eliminates manual SLURM scripting, blind <code>--mem</code>/<code>--time</code> guessing, and frozen Shiny servers for compute-heavy R workflows. It runs empirical micro-pilots in isolated child processes to measure true peak RSS and runtime, auto-computes optimal SLURM array chunking, GPU profiles, compute cost and carbon estimates, and Apptainer recipes, orchestrates single-stage and multi-stage job DAGs with visual DAG plotting, atomic SHA-256 checkpoints, and surgical retries, and ships drop-in non-blocking <code>bslib</code>/Shiny telemetry modules alongside <code>targets</code>/<code>crew</code> cluster handoff.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/slurmpilot/">Open the slurmpilot documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf">Download HPC Field Guide (PDF)</a></li>
@@ -307,71 +307,75 @@ Installation &amp; details
 </details>
 </div>
 <div id="statci" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/statci/" aria-label="statci documentation"><img src="assets/logos/statci.png" alt=""><div><h2 class="no-anchor">statci</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/statci/" aria-label="statci documentation"><img src="assets/logos/statci.png" alt=""><div><h2 class="no-anchor">statci</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Check statistical code and compare reported results with fitted models.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/statci/">Docs</a><a href="https://github.com/MarcusHarrisUConn/statci">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>statci</code> brings automated continuous integration and verification to statistical R pipelines and manuscripts. It includes a 20-rule AST methodological linter with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance checks, Quarto/RMarkdown/LaTeX manuscript-to-model consistency auditing, multiverse specification-curve robustness suites, and standalone HTML audit dashboards.</p>
+<p><code>statci</code> brings automated continuous integration and verification to statistical R pipelines and manuscripts. It includes a 24-rule AST methodological linter with incremental Git-diff PR linting, Git pre-commit hooks, SVG status badges, and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance checks, Quarto/RMarkdown/LaTeX manuscript-to-model consistency auditing, multiverse specification-curve robustness suites, standalone HTML audit dashboards, and an interactive Light and Dark <code>bslib</code>/Shiny verification workbench.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/statci/">Open the statci documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/statci/statci-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/statci/statci-guide.pdf">Download Field Guide (PDF)</a></li>
 <li><a href="https://github.com/MarcusHarrisUConn/statci">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/statci/issues">Report issues</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/statci"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/statci"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>statci<span class="sc">::</span><span class="fu">run_statci_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="rcapsule" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/rcapsule/" aria-label="rcapsule documentation"><img src="assets/logos/rcapsule.png" alt=""><div><h2 class="no-anchor">rcapsule</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/rcapsule/" aria-label="rcapsule documentation"><img src="assets/logos/rcapsule.png" alt=""><div><h2 class="no-anchor">rcapsule</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Package an R analysis and its dependencies so others can rerun it.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/rcapsule/">Docs</a><a href="https://github.com/MarcusHarrisUConn/rcapsule">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>rcapsule</code> compiles R analysis projects, Quarto manuscripts, R Markdown reports, <code>targets</code> pipelines, and Shiny apps into lean Docker, Docker Compose, and HPC-ready Apptainer containers. It resolves OS system libraries and compiled scientific toolchains (<code>CmdStan</code>, <code>TMB</code>, <code>RTMB</code>, <code>JAGS</code>, <code>C++</code>, <code>Rust</code>, <code>Python</code>), records signed <code>capsule.json</code> manifests with SHA-256 artifact hashes, exports CycloneDX 1.5 SBOMs, and produces cryptographic HTML reproducibility verification certificates.</p>
+<p><code>rcapsule</code> compiles R analysis projects, Quarto manuscripts, R Markdown reports, <code>targets</code> pipelines, and Shiny apps into lean Docker, Docker Compose, and HPC-ready Apptainer containers with secret-scrubbing context staging and GitHub Actions CI generation. It resolves OS system libraries and compiled scientific toolchains (<code>CmdStan</code>, <code>TMB</code>, <code>RTMB</code>, <code>JAGS</code>, <code>C++</code>, <code>Rust</code>, <code>Python</code>), records signed <code>capsule.json</code> manifests with SHA-256 artifact hashes, exports CycloneDX 1.5 SBOMs, RO-Crate 1.1 research archives, and Zenodo deposit metadata, produces cryptographic HTML verification certificates, and includes an interactive Light and Dark <code>bslib</code>/Shiny capsule studio.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/rcapsule/">Open the rcapsule documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf">Download Reproducibility Field Guide (PDF)</a></li>
 <li><a href="https://github.com/MarcusHarrisUConn/rcapsule">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/rcapsule/issues">Report issues</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/rcapsule"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/rcapsule"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rcapsule<span class="sc">::</span><span class="fu">run_rcapsule_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="llmmetric" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/llmmetric/" aria-label="llmmetric documentation"><img src="assets/logos/llmmetric.png" alt=""><div><h2 class="no-anchor">llmmetric</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/llmmetric/" aria-label="llmmetric documentation"><img src="assets/logos/llmmetric.png" alt=""><div><h2 class="no-anchor">llmmetric</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Evaluate how reliably language models code research data.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/llmmetric/">Docs</a><a href="https://github.com/MarcusHarrisUConn/llmmetric">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>llmmetric</code> treats large language models explicitly as fallible measurement instruments. It orchestrates crossed multi-facet coding designs with strict JSON schema validation, resumable checkpointing, and pluggable local (<code>Ollama</code>) or API backends; estimates Generalizability Theory variance components, D-study reliability projections, temporal drift, and Differential Prompt Functioning (DPF); and implements Prediction-Powered Inference (PPI, PPI++, IPW-PPI, cross-fitted calibration, and clustered/multilevel extensions) with APA tables and <code>ggplot2</code> diagnostics.</p>
+<p><code>llmmetric</code> treats large language models explicitly as fallible measurement instruments. It orchestrates crossed multi-facet coding designs with strict JSON schema validation, resumable checkpointing, and pluggable local (<code>Ollama</code>) or API backends; estimates Generalizability Theory variance components, D-study reliability projections, Krippendorff’s alpha, Gwet’s AC1/AC2, temporal drift, and Differential Prompt Functioning (DPF); implements Prediction-Powered Inference (PPI, PPI++, IPW-PPI, cross-fitted calibration, subgroup PPI++ contrasts, and clustered/multilevel extensions) plus grant-budget Pareto optimization; and includes an interactive Light and Dark <code>bslib</code>/Shiny studio.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/llmmetric/">Open the llmmetric documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf">Download Psychometric AI &amp; PPI Methods Guide (PDF)</a></li>
 <li><a href="https://github.com/MarcusHarrisUConn/llmmetric">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/llmmetric/issues">Report issues</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/llmmetric"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/llmmetric"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>llmmetric<span class="sc">::</span><span class="fu">run_llmmetric_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="airgapllm" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/airgapllm/" aria-label="airgapllm documentation"><img src="assets/logos/airgapllm.png" alt=""><div><h2 class="no-anchor">airgapllm</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/airgapllm/" aria-label="airgapllm documentation"><img src="assets/logos/airgapllm.png" alt=""><div><h2 class="no-anchor">airgapllm</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Run language models locally on sensitive research text.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/airgapllm/">Docs</a><a href="https://github.com/MarcusHarrisUConn/airgapllm">GitHub</a></div>
 <details>
 <summary>
 Installation &amp; details
 </summary>
-<p><code>airgapllm</code> is a privacy-first workbench for running open-weights local LLMs (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code>) on sensitive human-subjects text under IRB, HIPAA, and FERPA protocols with zero external API leakage. It generates network-isolated Docker and Apptainer specs with pinned SHA-256 digests, performs deterministic pre-inference PII redaction and keyed HMAC-SHA256 pseudonymization, audits <code>k</code>-anonymity/<code>l</code>-diversity risk, executes crash-resumable schema-enforced extraction, and writes tamper-evident hash-chained JSONL audit logs and IRB compliance packets.</p>
+<p><code>airgapllm</code> is a privacy-first workbench for running open-weights local LLMs (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code>) on sensitive human-subjects text under IRB, HIPAA, and FERPA protocols with zero external API leakage. It generates network-isolated Docker and Apptainer specs with pinned SHA-256 digests, performs hardened local corpus ingestion, deterministic pre-inference PII redaction with visual diffs, and keyed HMAC-SHA256 pseudonymization, audits <code>k</code>-anonymity, <code>l</code>-diversity, and <code>t</code>-closeness disclosure risk, executes crash-resumable schema-enforced extraction, exports zero-CDN HTML privacy reports, tamper-evident hash-chained JSONL audit logs, and IRB compliance packets, and includes an interactive Light and Dark <code>bslib</code>/Shiny studio.</p>
 <ul>
 <li><a href="https://marcusharrisphd.com/airgapllm/">Open the airgapllm documentation site</a></li>
 <li><a href="https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf">Download Reference Manual (PDF)</a> | <a href="https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf">Download IRB / HIPAA Field Guide (PDF)</a></li>
 <li><a href="https://github.com/MarcusHarrisUConn/airgapllm">View the GitHub repository</a> | <a href="https://github.com/MarcusHarrisUConn/airgapllm/issues">Report issues</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/airgapllm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MarcusHarrisUConn/airgapllm"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>airgapllm<span class="sc">::</span><span class="fu">run_airgapllm_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="mlmr" class="pkg">
