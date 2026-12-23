@@ -12,7 +12,7 @@ Open-source R packages for [Computational Credibility](research.qmd#computationa
 :::: {.pkg #specshiny}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/specshiny/" aria-label="specshiny documentation"><img src="assets/logos/specshiny.png" alt=""><div><h2 class="no-anchor">specshiny</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/specshiny/" aria-label="specshiny documentation"><img src="assets/logos/specshiny.png" alt=""><div><h2 class="no-anchor">specshiny</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Turn study descriptions into interactive Shiny controls and reproducible R scripts.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/specshiny/">Docs</a><a href="https://github.com/MarcusHarrisUConn/specshiny">GitHub</a></div>
 ```
@@ -21,12 +21,13 @@ Open-source R packages for [Computational Credibility](research.qmd#computationa
 <summary>Installation &amp; details</summary>
 
 `specshiny` breaks the flexibility-vs.-accessibility trade-off in statistical
-Shiny apps. It compiles natural-language study descriptions into a strictly
-schema-validated intermediate representation (IR), dynamically synthesizes
-minimal `bslib`/Shiny controls with bidirectional synchronization, Undo/Redo
-history, and visual diffs, and deterministically compiles AST-verified R
-scripts, Quarto reports, and reproducible study bundles without evaluating
-untrusted LLM output.
+Shiny apps. It compiles natural-language study descriptions across 1-level,
+2-level, and 3-level multilevel models (including Poisson count GLMMs) into a
+strictly schema-validated intermediate representation (IR), dynamically
+synthesizes minimal `bslib`/Shiny controls with bidirectional synchronization,
+live preview power curves, Undo/Redo history, and visual diffs, and
+deterministically compiles AST-verified R scripts, Quarto reports, and
+reproducible study bundles without evaluating untrusted LLM output.
 
 - [Open the specshiny documentation site](https://marcusharrisphd.com/specshiny/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/specshiny/specshiny-manual.pdf) | [Download Architecture & Field Guide (PDF)](https://marcusharrisphd.com/specshiny/specshiny-guide.pdf)
@@ -44,7 +45,7 @@ specshiny::run_specshiny_demo()
 :::: {.pkg #slurmpilot}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/slurmpilot/" aria-label="slurmpilot documentation"><img src="assets/logos/slurmpilot.png" alt=""><div><h2 class="no-anchor">slurmpilot</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/slurmpilot/" aria-label="slurmpilot documentation"><img src="assets/logos/slurmpilot.png" alt=""><div><h2 class="no-anchor">slurmpilot</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Estimate computing needs and manage R jobs on SLURM clusters.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/slurmpilot/">Docs</a><a href="https://github.com/MarcusHarrisUConn/slurmpilot">GitHub</a></div>
 ```
@@ -55,10 +56,11 @@ specshiny::run_specshiny_demo()
 `slurmpilot` eliminates manual SLURM scripting, blind `--mem`/`--time` guessing,
 and frozen Shiny servers for compute-heavy R workflows. It runs empirical
 micro-pilots in isolated child processes to measure true peak RSS and runtime,
-auto-computes optimal SLURM array chunking and Apptainer recipes, orchestrates
-single-stage and multi-stage job DAGs with atomic SHA-256 checkpoints and
+auto-computes optimal SLURM array chunking, GPU profiles, compute cost and
+carbon estimates, and Apptainer recipes, orchestrates single-stage and
+multi-stage job DAGs with visual DAG plotting, atomic SHA-256 checkpoints, and
 surgical retries, and ships drop-in non-blocking `bslib`/Shiny telemetry
-modules.
+modules alongside `targets`/`crew` cluster handoff.
 
 - [Open the slurmpilot documentation site](https://marcusharrisphd.com/slurmpilot/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf) | [Download HPC Field Guide (PDF)](https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf)
@@ -76,7 +78,7 @@ slurmpilot::run_demo_app()
 :::: {.pkg #statci}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/statci/" aria-label="statci documentation"><img src="assets/logos/statci.png" alt=""><div><h2 class="no-anchor">statci</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/statci/" aria-label="statci documentation"><img src="assets/logos/statci.png" alt=""><div><h2 class="no-anchor">statci</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Check statistical code and compare reported results with fitted models.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/statci/">Docs</a><a href="https://github.com/MarcusHarrisUConn/statci">GitHub</a></div>
 ```
@@ -85,11 +87,13 @@ slurmpilot::run_demo_app()
 <summary>Installation &amp; details</summary>
 
 `statci` brings automated continuous integration and verification to statistical
-R pipelines and manuscripts. It includes a 20-rule AST methodological linter
-with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based
-Calibration (SBC) and power-curve fuzzing, parallel RNG invariance checks,
-Quarto/RMarkdown/LaTeX manuscript-to-model consistency auditing, multiverse
-specification-curve robustness suites, and standalone HTML audit dashboards.
+R pipelines and manuscripts. It includes a 24-rule AST methodological linter
+with incremental Git-diff PR linting, Git pre-commit hooks, SVG status badges,
+and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve
+fuzzing, parallel RNG invariance checks, Quarto/RMarkdown/LaTeX
+manuscript-to-model consistency auditing, multiverse specification-curve
+robustness suites, standalone HTML audit dashboards, and an interactive Light
+and Dark `bslib`/Shiny verification workbench.
 
 - [Open the statci documentation site](https://marcusharrisphd.com/statci/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/statci/statci-manual.pdf) | [Download Field Guide (PDF)](https://marcusharrisphd.com/statci/statci-guide.pdf)
@@ -97,6 +101,7 @@ specification-curve robustness suites, and standalone HTML audit dashboards.
 
 ```r
 pak::pak("MarcusHarrisUConn/statci")
+statci::run_statci_app()
 ```
 
 </details>
@@ -106,7 +111,7 @@ pak::pak("MarcusHarrisUConn/statci")
 :::: {.pkg #rcapsule}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/rcapsule/" aria-label="rcapsule documentation"><img src="assets/logos/rcapsule.png" alt=""><div><h2 class="no-anchor">rcapsule</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/rcapsule/" aria-label="rcapsule documentation"><img src="assets/logos/rcapsule.png" alt=""><div><h2 class="no-anchor">rcapsule</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Package an R analysis and its dependencies so others can rerun it.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/rcapsule/">Docs</a><a href="https://github.com/MarcusHarrisUConn/rcapsule">GitHub</a></div>
 ```
@@ -116,11 +121,13 @@ pak::pak("MarcusHarrisUConn/statci")
 
 `rcapsule` compiles R analysis projects, Quarto manuscripts, R Markdown
 reports, `targets` pipelines, and Shiny apps into lean Docker, Docker Compose,
-and HPC-ready Apptainer containers. It resolves OS system libraries and
-compiled scientific toolchains (`CmdStan`, `TMB`, `RTMB`, `JAGS`, `C++`, `Rust`,
+and HPC-ready Apptainer containers with secret-scrubbing context staging and
+GitHub Actions CI generation. It resolves OS system libraries and compiled
+scientific toolchains (`CmdStan`, `TMB`, `RTMB`, `JAGS`, `C++`, `Rust`,
 `Python`), records signed `capsule.json` manifests with SHA-256 artifact hashes,
-exports CycloneDX 1.5 SBOMs, and produces cryptographic HTML reproducibility
-verification certificates.
+exports CycloneDX 1.5 SBOMs, RO-Crate 1.1 research archives, and Zenodo deposit
+metadata, produces cryptographic HTML verification certificates, and includes
+an interactive Light and Dark `bslib`/Shiny capsule studio.
 
 - [Open the rcapsule documentation site](https://marcusharrisphd.com/rcapsule/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf) | [Download Reproducibility Field Guide (PDF)](https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf)
@@ -128,6 +135,7 @@ verification certificates.
 
 ```r
 pak::pak("MarcusHarrisUConn/rcapsule")
+rcapsule::run_rcapsule_app()
 ```
 
 </details>
@@ -137,7 +145,7 @@ pak::pak("MarcusHarrisUConn/rcapsule")
 :::: {.pkg #llmmetric}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/llmmetric/" aria-label="llmmetric documentation"><img src="assets/logos/llmmetric.png" alt=""><div><h2 class="no-anchor">llmmetric</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/llmmetric/" aria-label="llmmetric documentation"><img src="assets/logos/llmmetric.png" alt=""><div><h2 class="no-anchor">llmmetric</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Evaluate how reliably language models code research data.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/llmmetric/">Docs</a><a href="https://github.com/MarcusHarrisUConn/llmmetric">GitHub</a></div>
 ```
@@ -149,10 +157,11 @@ pak::pak("MarcusHarrisUConn/rcapsule")
 instruments. It orchestrates crossed multi-facet coding designs with strict
 JSON schema validation, resumable checkpointing, and pluggable local (`Ollama`)
 or API backends; estimates Generalizability Theory variance components, D-study
-reliability projections, temporal drift, and Differential Prompt Functioning
-(DPF); and implements Prediction-Powered Inference (PPI, PPI++, IPW-PPI,
-cross-fitted calibration, and clustered/multilevel extensions) with APA tables
-and `ggplot2` diagnostics.
+reliability projections, Krippendorff's alpha, Gwet's AC1/AC2, temporal drift,
+and Differential Prompt Functioning (DPF); implements Prediction-Powered
+Inference (PPI, PPI++, IPW-PPI, cross-fitted calibration, subgroup PPI++
+contrasts, and clustered/multilevel extensions) plus grant-budget Pareto
+optimization; and includes an interactive Light and Dark `bslib`/Shiny studio.
 
 - [Open the llmmetric documentation site](https://marcusharrisphd.com/llmmetric/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [Download Psychometric AI & PPI Methods Guide (PDF)](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf)
@@ -160,6 +169,7 @@ and `ggplot2` diagnostics.
 
 ```r
 pak::pak("MarcusHarrisUConn/llmmetric")
+llmmetric::run_llmmetric_app()
 ```
 
 </details>
@@ -169,7 +179,7 @@ pak::pak("MarcusHarrisUConn/llmmetric")
 :::: {.pkg #airgapllm}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/airgapllm/" aria-label="airgapllm documentation"><img src="assets/logos/airgapllm.png" alt=""><div><h2 class="no-anchor">airgapllm</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<a class="package-link" href="https://marcusharrisphd.com/airgapllm/" aria-label="airgapllm documentation"><img src="assets/logos/airgapllm.png" alt=""><div><h2 class="no-anchor">airgapllm</h2><small>v0.7.0 · CRAN-ready</small></div></a>
 <p>Run language models locally on sensitive research text.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/airgapllm/">Docs</a><a href="https://github.com/MarcusHarrisUConn/airgapllm">GitHub</a></div>
 ```
@@ -181,10 +191,12 @@ pak::pak("MarcusHarrisUConn/llmmetric")
 (`Ollama`, `llama.cpp`, `vLLM`) on sensitive human-subjects text under IRB,
 HIPAA, and FERPA protocols with zero external API leakage. It generates
 network-isolated Docker and Apptainer specs with pinned SHA-256 digests,
-performs deterministic pre-inference PII redaction and keyed HMAC-SHA256
-pseudonymization, audits `k`-anonymity/`l`-diversity risk, executes
-crash-resumable schema-enforced extraction, and writes tamper-evident
-hash-chained JSONL audit logs and IRB compliance packets.
+performs hardened local corpus ingestion, deterministic pre-inference PII
+redaction with visual diffs, and keyed HMAC-SHA256 pseudonymization, audits
+`k`-anonymity, `l`-diversity, and `t`-closeness disclosure risk, executes
+crash-resumable schema-enforced extraction, exports zero-CDN HTML privacy
+reports, tamper-evident hash-chained JSONL audit logs, and IRB compliance
+packets, and includes an interactive Light and Dark `bslib`/Shiny studio.
 
 - [Open the airgapllm documentation site](https://marcusharrisphd.com/airgapllm/)
 - [Download Reference Manual (PDF)](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [Download IRB / HIPAA Field Guide (PDF)](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf)
@@ -192,6 +204,7 @@ hash-chained JSONL audit logs and IRB compliance packets.
 
 ```r
 pak::pak("MarcusHarrisUConn/airgapllm")
+airgapllm::run_airgapllm_app()
 ```
 
 </details>
