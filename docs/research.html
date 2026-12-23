@@ -73,6 +73,22 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script>
   (function () {
+    const root = document.documentElement;
+    const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+    const selected = read("mh-station");
+    const station = ["peaks", "lost"].includes(selected) ? selected : "severance";
+    root.dataset.station = station;
+    const sheet = document.createElement("link");
+    sheet.rel = "stylesheet";
+    sheet.href = station === "severance" ? "identity.css" : "assets/" + station + ".css";
+    document.head.append(sheet);
+    if (station !== "severance") {
+      root.dataset.theme = "dark";
+      root.dataset.room = station === "lost"
+        ? (read("island-view") === "hatch" ? "hatch" : "island")
+        : (read("northwest-room") === "red" ? "red" : "valley");
+      return;
+    }
     var storageKey = "site-theme";
     try {
       var stored = localStorage.getItem(storageKey);
@@ -88,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
 
-<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="stations.css">
 <meta property="og:title" content="Research – Marcus Harris">
 <meta property="og:description" content="Marcus Harris studies computational credibility, psychometrics and reproducibility at the University of Connecticut.">
 <meta property="og:image" content="https://marcusharrisphd.com/assets/acorn-logo.png">
@@ -283,6 +299,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
+<template id="office">
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle innie and outie mode" aria-pressed="true">
   <span class="theme-toggle-label">Innie</span>
   <span class="theme-toggle-track" aria-hidden="true">
@@ -330,8 +347,11 @@ ul.task-list li input[type="checkbox"] {
     <button type="button" class="power" title="Sleep monitor" aria-label="Sleep monitor"><i class="bi bi-power"></i></button>
   </div>
 </div>
+</template>
 <script>
   (function () {
+    if (document.documentElement.dataset.station !== "severance") return;
+    document.body.append(document.getElementById("office").content);
     var storageKey = "site-theme";
 
     function getTheme() {
@@ -571,6 +591,9 @@ ul.task-list li input[type="checkbox"] {
     });
   })();
 </script>
+<script src="assets/peaks.js"></script>
+<script src="assets/lost.js"></script>
+<script src="assets/stations.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

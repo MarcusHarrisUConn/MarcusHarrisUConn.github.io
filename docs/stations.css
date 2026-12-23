@@ -1,0 +1,42 @@
+.navbar .navbar-brand::before {display:none!important}
+.navbar .navbar-brand-container {display:flex;align-items:center;gap:9px}
+.station-mark {
+  border:none;padding:0;width:42px;height:36px;background:none;flex-shrink:0;
+}
+.station-mark::before {
+  content:"";display:block;width:100%;height:100%;background:var(--letter-edge,var(--accent));
+  mask:url(assets/mh.svg) center/contain no-repeat;
+}
+.console-strip .machine-id {pointer-events:auto;cursor:pointer}
+.machine-id:hover,.station-mark:hover {filter:brightness(1.35)}
+.station-picker {
+  width:min(730px,92vw);padding:22px;background:#101e20;color:#faf3dc;
+  border:1px solid #8aada6;border-radius:6px;box-shadow:0 15px 70px #0009;
+  font:16px/1.5 var(--mono);
+}
+.station-picker::backdrop {background:#020a10b8;backdrop-filter:blur(5px)}
+.station-picker header {display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;margin-bottom:16px}
+.station-picker button {background:none;color:inherit;border:none;padding:6px}
+.channels {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.channels button {text-align:left;font:22px Georgia;padding:8px 8px 14px;border:1px solid #496464;border-radius:4px}
+.channels button:hover,.channels button[aria-pressed=true] {border-color:#72ecda;background:#1c393b}
+.channels small {display:block;margin:12px 0 5px;font:13px var(--mono);color:#a9c9bf}
+.channels button[aria-pressed=true] small::after {content:" / ACTIVE";color:#72ecda}
+.channels img,.terminal-art {display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+.terminal-art {display:grid;align-items:center;padding-left:10%;background:repeating-linear-gradient(#042a4b 0 2px,#001b3a 2px 4px);color:cyan;font:14px/2 var(--mono)}
+@media(max-width:760px){
+  html[data-station] #quarto-header {inset:0 0 auto!important;width:100%!important;transform:none!important}
+  html[data-station=severance] main.content:has(.home-hero) {margin-top:36px}
+  html[data-room] .navbar-brand {display:none}
+  html[data-room] .navbar-brand-container {width:auto!important}
+  .station-mark {width:31px}
+  .navbar .navbar-brand-container {gap:4px}
+  .channels {grid-template-columns:1fr;gap:8px}
+  .channels button {padding:8px;font-size:18px}
+  .channels img,.terminal-art {float:left;width:39%;margin-right:12px;font-size:9px;padding-left:0}
+  .channels small {font-size:11px;margin-top:5px}
+  .station-picker {padding:14px;width:min(410px,94vw)}
+}
+.station-home {display:none}
+@media(max-width:760px){html[data-room] .station-home {display:block}}
+@media(max-width:365px){.navbar .navbar-brand .navbar-title {font-size:13px}}
