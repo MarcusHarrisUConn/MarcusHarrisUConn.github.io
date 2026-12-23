@@ -52,7 +52,7 @@ The CV page (`cv.qmd`) embeds this PDF and provides a download link.
 
 ## Theme and Branding
 - The visual design is defined in `custom.scss`.
-- The site currently uses a Severance-inspired theme with dark and light modes.
+- The site currently uses a workstation theme with dark and light modes.
 - The favicon is stored at `assets/mh-favicon.jpg` and configured in `_quarto.yml`.
 - The homepage identity block lives in `index.qmd`.
 

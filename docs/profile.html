@@ -86,16 +86,16 @@ ul.task-list li input[type="checkbox"] {
       url.searchParams.delete("station");
       history.replaceState(null,"",url);
     }
-    const station = ["peaks", "lost","voyage"].includes(selected) ? selected : "severance";
+    const station = ["peaks", "relay","voyage"].includes(selected) ? selected : "lab";
     root.dataset.station = station;
     const sheet = document.createElement("link");
     sheet.rel = "stylesheet";
-    sheet.href = station === "severance" ? "identity.css" : "assets/" + station + ".css";
+    sheet.href = station === "lab" ? "identity.css" : "assets/" + station + ".css";
     document.head.append(sheet);
-    if (station !== "severance") {
+    if (station !== "lab") {
       root.dataset.theme = "dark";
       if (station === "voyage") { root.dataset.room = "voyage"; return; }
-      root.dataset.room = station === "lost"
+      root.dataset.room = station === "relay"
         ? (read("island-view") === "hatch" ? "hatch" : "island")
         : (preview === "red-room" || read("northwest-room") === "red" ? "red" : "valley");
       return;
@@ -253,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 <dialog class="protocol" aria-labelledby="protocol-title" aria-describedby="protocol-message">
   <div class="lift-display">
     <span class="lift-floor" aria-hidden="true"></span>
-    <strong id="protocol-title">Severance Protocol</strong>
+    <strong id="protocol-title">Transition Protocol</strong>
     <span id="protocol-message">Transitioning consciousness. Please stand by.</span>
   </div>
 </dialog>
@@ -293,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
 </template>
 <script>
   (function () {
-    if (document.documentElement.dataset.station !== "severance") return;
+    if (document.documentElement.dataset.station !== "lab") return;
     document.body.append(document.getElementById("office").content);
     var storageKey = "site-theme";
 
@@ -535,7 +535,7 @@ ul.task-list li input[type="checkbox"] {
   })();
 </script>
 <script src="assets/peaks.js"></script>
-<script src="assets/lost.js"></script>
+<script src="assets/relay.js"></script>
 <script src="assets/stations.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

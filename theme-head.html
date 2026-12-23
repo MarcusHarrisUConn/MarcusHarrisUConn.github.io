@@ -13,16 +13,16 @@
       url.searchParams.delete("station");
       history.replaceState(null,"",url);
     }
-    const station = ["peaks", "lost","voyage"].includes(selected) ? selected : "severance";
+    const station = ["peaks", "relay","voyage"].includes(selected) ? selected : "lab";
     root.dataset.station = station;
     const sheet = document.createElement("link");
     sheet.rel = "stylesheet";
-    sheet.href = station === "severance" ? "identity.css" : "assets/" + station + ".css";
+    sheet.href = station === "lab" ? "identity.css" : "assets/" + station + ".css";
     document.head.append(sheet);
-    if (station !== "severance") {
+    if (station !== "lab") {
       root.dataset.theme = "dark";
       if (station === "voyage") { root.dataset.room = "voyage"; return; }
-      root.dataset.room = station === "lost"
+      root.dataset.room = station === "relay"
         ? (read("island-view") === "hatch" ? "hatch" : "island")
         : (preview === "red-room" || read("northwest-room") === "red" ? "red" : "valley");
       return;

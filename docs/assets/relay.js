@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  if (document.documentElement.dataset.station !== "lost") return;
+  if (document.documentElement.dataset.station !== "relay") return;
   const home = document.querySelector(".home-hero");
   if (home) {
     home.insertAdjacentHTML("beforebegin", `<section class="scene">
