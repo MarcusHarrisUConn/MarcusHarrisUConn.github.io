@@ -12,6 +12,50 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </section>`);
     home.querySelector(".home-hero-copy").insertAdjacentHTML("afterbegin","<h2>About Marcus</h2>");
+    const scene = home.previousElementSibling;
+    const art = document.createElement("div");
+    art.className = "scene-effects";
+    art.setAttribute("aria-hidden","true");
+    scene.prepend(art);
+    // Match the photograph's cover crop, including the shorter mobile sky.
+    const compact = matchMedia("(max-width:760px), (max-height:599px)");
+    function alignArt() {
+      const w = scene.clientWidth, h = scene.clientHeight;
+      const mobileSky = voyage && compact.matches;
+      const scale = voyage ? 1672 / 941 : 1.5;
+      const mobileRoom = !voyage && innerWidth <= 700;
+      const height = mobileSky ? h * .64 : mobileRoom ? h * .68 : Math.max(h, w / scale);
+      const width = height * scale;
+      const x = mobileSky ? .87 : !voyage && innerWidth <= 700 ? .8 : .5;
+      const y = mobileSky || mobileRoom ? 0 : .54;
+      Object.assign(art.style, {
+        width: width + "px", height: height + "px",
+        left: (w - width) * x + "px", top: (h - height) * y + "px"
+      });
+    }
+    new ResizeObserver(alignArt).observe(scene);
+    compact.addEventListener("change",alignArt);
+    alignArt();
+    if (voyage) {
+      // Follow existing points of light in the painted sky.
+      const stars = [[141,25],[213,59],[308,52],[394,11],[193,183],[57,138],
+        [367,211],[452,69],[561,150],[640,54],[731,85],[879,51],[457,386],
+        [577,431],[286,537],[119,383],[502,308],[754,275],[540,236],[402,411]];
+      stars.forEach(([x,y],i) => {
+        const star = document.createElement("i");
+        star.style.left = x/1672*100 + "%";
+        star.style.top = y/941*100 + "%";
+        star.style.animationDuration = 3.3 + i%7 * .71 + "s";
+        star.style.animationDelay = -i * 1.73 + "s";
+        art.append(star);
+      });
+    } else {
+      art.innerHTML = `<svg viewBox="0 0 56 90" class="steam" fill="none" stroke="#fff6de" stroke-linecap="round">
+        <path d="M25 88 C6 70 52 60 25 42 S20 15 30 5"/>
+        <path d="M33 88 C50 64 7 63 31 39 S34 18 24 4"/>
+        <path d="M20 87 C27 70 12 66 23 54 S47 25 30 8"/>
+      </svg>`;
+    }
   }
   document.body.insertAdjacentHTML("beforeend", `<div class="workstation">
   <div class="console-strip">

@@ -1,4 +1,27 @@
 @import url("peaks.css");
+@media(prefers-reduced-motion:no-preference){
+  .scene-effects::before {
+    content:"";position:absolute;inset:0;background:url(voyage.jpg) center/100% 100%;
+    mask-image:linear-gradient(90deg,transparent 22%,black 43%),
+      linear-gradient(transparent,black 7% 75%,transparent 90%);
+    mask-composite:intersect;
+    transform-origin:71% 47%;
+    animation:sail 13s ease-in-out infinite;
+  }
+  @keyframes sail {
+    0%,100% {transform:translate(-.25%,.45%) rotate(-.3deg) scale(1.016)}
+    50% {transform:translate(.23%,-.68%) rotate(.32deg) scale(1.016)}
+  }
+  .scene-effects i {
+    position:absolute;width:9px;height:9px;margin:-4.5px;
+    background:#fff9df;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 39%);
+    animation:starlight ease-in-out infinite;
+  }
+  @keyframes starlight {
+    0%,38%,78%,100% {opacity:0;transform:scale(.18)}
+    58% {opacity:.96;transform:scale(1.1)}
+  }
+}
 html[data-room=voyage] {
   --bg:#071d2a;--paper:#112e3d;--accent:#ffcc79;--line:#966d43;
   --letter-edge:#ffd283;--photo:url(voyage.jpg);
@@ -52,6 +75,7 @@ html[data-room=voyage] .workstation {
   @keyframes unfold {from {opacity:0;transform:scale(.9)}}
 }
 @media(max-width:760px),(max-height:599px){
+  html[data-room=voyage] .scene-effects {mask-image:linear-gradient(black 75%,transparent 97%)}
   .star-chart {border-radius:0;background-size:cover}
   .star-chart a {font-size:17px;width:112px;padding:12px 4px}
   .star-chart a:nth-child(-n+2){top:21%}

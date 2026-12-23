@@ -111,10 +111,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     const root = document.documentElement;
     const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
     const url = new URL(location.href);
-    const preview = url.searchParams.get("station") === "voyage";
-    const selected = preview ? "voyage" : read("mh-station");
+    const preview = url.searchParams.get("station");
+    const selected = preview === "red-room" ? "peaks" : preview === "voyage" ? "voyage" : read("mh-station");
     if (preview) {
       try { localStorage.setItem("mh-station", selected); } catch {}
+      if (preview === "red-room") {
+        try { localStorage.setItem("northwest-room","red"); } catch {}
+      }
       url.searchParams.delete("station");
       history.replaceState(null,"",url);
     }
@@ -129,7 +132,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       if (station === "voyage") { root.dataset.room = "voyage"; return; }
       root.dataset.room = station === "lost"
         ? (read("island-view") === "hatch" ? "hatch" : "island")
-        : (read("northwest-room") === "red" ? "red" : "valley");
+        : (preview === "red-room" || read("northwest-room") === "red" ? "red" : "valley");
       return;
     }
     var storageKey = "site-theme";
