@@ -1,0 +1,62 @@
+@import url("peaks.css");
+html[data-room=voyage] {
+  --bg:#071d2a;--paper:#112e3d;--accent:#ffcc79;--line:#966d43;
+  --letter-edge:#ffd283;--photo:url(voyage.jpg);
+}
+html[data-room=voyage] .scene {
+  background-image:linear-gradient(90deg,#03101ec4,transparent 70%),var(--photo);
+}
+.scene h1 {
+  font-style:italic;text-transform:none;color:#ffe4a7;
+  -webkit-text-stroke:0;text-shadow:0 3px #946334,0 4px 16px #020914;
+}
+.scene a {background:#0e3849;border-color:#efc189;color:#ffe7ac!important}
+.scene a:hover {background:#18556a}
+.room-switch {color:#ffdf9c;border-color:#e0ad60;background:#081928c9}
+.workstation::before {
+  background:linear-gradient(120deg,#9b5828,#eac581 16%,#b17434 38%,#f5cc80 68%,#9a5a24 91%,#d7a864);
+  box-shadow:inset 2px 3px 4px #ffedbb,inset -3px -4px 6px #44230f,inset 0 0 0 9px #72451f,inset 0 0 0 11px #f5cf8a;
+}
+html[data-room=voyage] .workstation {
+  box-shadow:0 12px 18px #000b,0 3px 0 4px #472310,0 0 0 100vmax #06131c;
+  color:#312009;
+}
+.machine-id::before {background:#412008}
+.console-strip button {
+  border-radius:50%;width:36px;height:36px;background:linear-gradient(#fee1a4,#b5813a);
+  box-shadow:inset 1px 2px 2px #ffefba,0 2px 1px #7f512e,0 1px 0 4px #4b2e17,0 2px 3px 4px #efbb70;
+}
+.console-strip .power {width:38px}
+.lamp {background:#8efaff;box-shadow:0 0 0 2px #634321,0 0 10px #04ffd5}
+.lodge:has(#sleep:not([hidden])) {background:linear-gradient(#01101acc,#05101ad9),var(--photo) center/cover}
+.star-chart {
+  position:fixed;inset:var(--screen-top,0) var(--edge,0) var(--screen-bottom,0);
+  width:calc(100% - 2 * var(--edge,0px));height:calc(100% - var(--screen-top,0px) - var(--screen-bottom,0px));
+  max-width:none;max-height:none;margin:0;padding:0;border:none;border-radius:28px;
+  background:#041c26 url(chart.jpg) center/100% 100% no-repeat;
+}
+.star-chart::backdrop {background:#0002}
+.star-chart button,.star-chart a {
+  position:absolute;background:#061d28ee;color:#ffe8ac!important;border:1px solid #ecc887;
+  padding:10px 20px;text-align:center;text-decoration:none;box-shadow:0 4px 12px #00111c;
+}
+.star-chart button {top:5%;right:4%;padding:7px 12px}
+.star-chart a {width:146px;transform:translate(-50%,-50%);font:21px Georgia}
+.star-chart a:nth-child(odd){left:20%}
+.star-chart a:nth-child(even){left:80%}
+.star-chart a:nth-child(-n+2){top:42%}
+.star-chart a:nth-child(n+3){top:82%}
+.star-chart :is(a,button):hover {background:#875022}
+@media(prefers-reduced-motion:no-preference){
+  .star-chart[open] {animation:unfold .45s ease-out}
+  @keyframes unfold {from {opacity:0;transform:scale(.9)}}
+}
+@media(max-width:760px),(max-height:599px){
+  .star-chart {border-radius:0;background-size:cover}
+  .star-chart a {font-size:17px;width:112px;padding:12px 4px}
+  .star-chart a:nth-child(-n+2){top:21%}
+  html[data-room=voyage] .scene {
+    background:linear-gradient(0deg,#071d2a 0 36%,#071d2aad 49%,transparent 65%),
+      var(--photo) 87% top / auto 64% no-repeat,#071d2a;
+  }
+}

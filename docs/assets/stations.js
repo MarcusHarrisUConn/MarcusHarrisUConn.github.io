@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <button value="severance"><span class="terminal-art">01 / PERSONNEL<br>&gt; MH_</span><small>MH-01</small>Severance</button>
       <button value="peaks"><img src="assets/valley.jpg" alt=""><small>MH-02</small>Twin Peaks</button>
       <button value="lost"><img src="assets/island.jpg" alt=""><small>MH-03</small>Lost</button>
+      <button value="voyage"><img src="assets/voyage.jpg" alt=""><small>MH-04</small>Treasure Planet</button>
     </div>
     <p role="status" hidden>Enable site storage to remember a station.</p>`;
   document.body.append(directory);

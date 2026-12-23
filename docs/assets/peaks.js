@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-  if (document.documentElement.dataset.station !== "peaks") return;
+  const voyage = document.documentElement.dataset.station === "voyage";
+  if (!voyage && document.documentElement.dataset.station !== "peaks") return;
   const home = document.querySelector(".home-hero");
   if (home) {
     home.insertAdjacentHTML("beforebegin", `<section class="scene">
@@ -47,7 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const shell = document.querySelector(".workstation");
   const lodge = document.querySelector(".lodge");
   document.body.append(shell, lodge);
-  const notes = [
+  const notes = voyage ? [
+    "Day 01. We marked our destination before we set sail. The crew calls it preregistration.",
+    "Day 09. Two navigators agree to the last decimal. Both used the same faulty compass.",
+    "Day 17. Our chart shows only the ships that made it home. We have begun looking for the others.",
+    "Day 31. The new route was a discovery. The old logbook confirms it was never the plan.",
+    "Day 46. A second crew followed our log and found the same star. Tomorrow they try a different telescope.",
+    "Day 70. The map is exquisite. The island is three miles to the east."
+  ] : [
     "Diane, the coffee is excellent. The confidence interval is wider than we anticipated.",
     "The two datasets are identical. One has three more rows. I intend to look into this.",
     "A log can tell you a great deal. Especially the one your script wrote at 2:17 AM.",
@@ -98,6 +106,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const switcher = document.createElement("button");
   switcher.className = "room-switch";
   document.querySelector(".navbar-container").append(switcher);
+  if (voyage) {
+    shell.querySelector(".machine-id").textContent = "MH-04";
+    lodge.setAttribute("aria-label","Shipboard services");
+    for (const [id,label,icon] of [["desk","Correspondence","envelope"],["coffee","Captain’s log","journal-bookmark"]]) {
+      const key = shell.querySelector('[data-open="'+id+'"]');
+      key.title = label;
+      key.setAttribute("aria-label",label);
+      key.firstChild.className = lodge.querySelector("#"+id+" i").className = "bi bi-"+icon;
+      lodge.querySelector("#"+id+" h2").textContent = label;
+    }
+    lodge.querySelector(".refill").textContent = "Next entry";
+    lodge.querySelector("#sleep span").textContent = "MH-04 / Night watch";
+    const chart = document.createElement("dialog");
+    chart.className = "star-chart";
+    chart.setAttribute("aria-label","Star chart");
+    chart.innerHTML = `<button title="Return to ship" aria-label="Return to ship"><i class="bi bi-x-lg"></i></button>
+      <nav><a href="research.html">Research</a><a href="projects.html">Projects</a>
+      <a href="software.html">Software</a><a href="cv.html">CV</a></nav>`;
+    document.body.append(chart);
+    chart.querySelector("button").onclick = () => chart.close();
+    switcher.innerHTML = '<i class="bi bi-compass"></i> Star Chart';
+    switcher.onclick = () => chart.showModal();
+    return;
+  }
   function sync() {
     const red = root.dataset.room === "red";
     switcher.innerHTML = red ? '<i class="bi bi-tree"></i> The Valley' : '<i class="bi bi-door-open"></i> Red Room';

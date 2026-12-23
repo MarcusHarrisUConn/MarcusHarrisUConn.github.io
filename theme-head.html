@@ -2,8 +2,15 @@
   (function () {
     const root = document.documentElement;
     const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-    const selected = read("mh-station");
-    const station = ["peaks", "lost"].includes(selected) ? selected : "severance";
+    const url = new URL(location.href);
+    const preview = url.searchParams.get("station") === "voyage";
+    const selected = preview ? "voyage" : read("mh-station");
+    if (preview) {
+      try { localStorage.setItem("mh-station", selected); } catch {}
+      url.searchParams.delete("station");
+      history.replaceState(null,"",url);
+    }
+    const station = ["peaks", "lost","voyage"].includes(selected) ? selected : "severance";
     root.dataset.station = station;
     const sheet = document.createElement("link");
     sheet.rel = "stylesheet";
@@ -11,6 +18,7 @@
     document.head.append(sheet);
     if (station !== "severance") {
       root.dataset.theme = "dark";
+      if (station === "voyage") { root.dataset.room = "voyage"; return; }
       root.dataset.room = station === "lost"
         ? (read("island-view") === "hatch" ? "hatch" : "island")
         : (read("northwest-room") === "red" ? "red" : "valley");

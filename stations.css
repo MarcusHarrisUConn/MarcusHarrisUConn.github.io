@@ -17,7 +17,8 @@
 .station-picker::backdrop {background:#020a10b8;backdrop-filter:blur(5px)}
 .station-picker header {display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;margin-bottom:16px}
 .station-picker button {background:none;color:inherit;border:none;padding:6px}
-.channels {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.channels {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.channels img,.channels .terminal-art {aspect-ratio:2.6}
 .channels button {text-align:left;font:22px Georgia;padding:8px 8px 14px;border:1px solid #496464;border-radius:4px}
 .channels button:hover,.channels button[aria-pressed=true] {border-color:#72ecda;background:#1c393b}
 .channels small {display:block;margin:12px 0 5px;font:13px var(--mono);color:#a9c9bf}
@@ -25,6 +26,7 @@
 .channels img,.terminal-art {display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
 .terminal-art {display:grid;align-items:center;padding-left:10%;background:repeating-linear-gradient(#042a4b 0 2px,#001b3a 2px 4px);color:cyan;font:14px/2 var(--mono)}
 @media(max-width:760px){
+  .channels img,.channels .terminal-art {aspect-ratio:1.65}
   html[data-station] #quarto-header {inset:0 0 auto!important;width:100%!important;transform:none!important}
   html[data-station=severance] main.content:has(.home-hero) {margin-top:36px}
   html[data-room] .navbar-brand {display:none}
