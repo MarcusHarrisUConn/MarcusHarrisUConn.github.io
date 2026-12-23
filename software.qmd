@@ -1,35 +1,24 @@
 ---
-title: "Software"
+title: Software
+page-layout: full
+toc: false
+css: software.css
 ---
 
-I build open-source R packages and Shiny applications for research methods,
-computational reproducibility, automated statistical verification, and
-psychometric evaluation. These projects support my
-[Computational Credibility research program](research.qmd#computational-credibility)
-by making computational workflows transparent, auditable, and reproducible.
+Open-source R packages for [Computational Credibility](research.qmd#computational-credibility). 
 
-## Package & Documentation Index
+::::: {.packages}
 
-| Package | Focus | Docs | Manual | Guide | Source |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`specshiny`** | Neuro-symbolic study specs & dynamic Shiny UIs | [Site](https://marcusharrisphd.com/specshiny/) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-manual.pdf) | [PDF](https://marcusharrisphd.com/specshiny/specshiny-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/specshiny) |
-| **`slurmpilot`** | Auto-profiling SLURM cluster orchestration & Shiny offload | [Site](https://marcusharrisphd.com/slurmpilot/) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-manual.pdf) | [PDF](https://marcusharrisphd.com/slurmpilot/slurmpilot-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/slurmpilot) |
-| **`statci`** | AST statistical linter, SBC fuzzing & manuscript auditing | [Site](https://marcusharrisphd.com/statci/) | [PDF](https://marcusharrisphd.com/statci/statci-manual.pdf) | [PDF](https://marcusharrisphd.com/statci/statci-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/statci) |
-| **`rcapsule`** | Multi-target containers, CycloneDX SBOM & verification | [Site](https://marcusharrisphd.com/rcapsule/) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-manual.pdf) | [PDF](https://marcusharrisphd.com/rcapsule/rcapsule-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/rcapsule) |
-| **`llmmetric`** | Psychometric validation (G/D-studies, DPF) & PPI++ | [Site](https://marcusharrisphd.com/llmmetric/) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-manual.pdf) | [PDF](https://marcusharrisphd.com/llmmetric/llmmetric-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/llmmetric) |
-| **`airgapllm`** | Verifiably offline IRB/HIPAA local LLM pipelines | [Site](https://marcusharrisphd.com/airgapllm/) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-manual.pdf) | [PDF](https://marcusharrisphd.com/airgapllm/airgapllm-guide.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/airgapllm) |
-| **`mlmr`** | Mixed-effects and multilevel modeling with `lme4` | [Site](https://marcusharrisphd.com/mlmr/) | — | — | [GitHub](https://github.com/MarcusHarrisUConn/mlmr) |
-| **`mcsimr`** | Monte Carlo simulation workbench (`lavaan`, OLS, and custom models) | [Site](https://marcusharrisphd.com/mcsimr/) | [PDF](https://marcusharrisphd.com/mcsimr/pdf/mcsimr-manual.pdf) | [PDF](https://marcusharrisphd.com/mcsimr/pdf/getting-started.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/mcsimr) |
-| **`DSEMr`** | Bayesian dynamic structural equation modeling (Rust backend) | [Site](https://marcusharrisphd.com/DSEMr/) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-manual.pdf) | [PDF](https://marcusharrisphd.com/DSEMr/DSEMr-Mathematical-Specification.pdf) | [GitHub](https://github.com/MarcusHarrisUConn/DSEMr) |
+:::: {.pkg #specshiny}
 
----
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/specshiny/" aria-label="specshiny documentation"><img src="assets/logos/specshiny.png" alt=""><div><h2 class="no-anchor">specshiny</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Turn study descriptions into interactive Shiny controls and reproducible R scripts.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/specshiny/">Docs</a><a href="https://github.com/MarcusHarrisUConn/specshiny">GitHub</a></div>
+```
 
-## specshiny
-
-<div class="software-hex-wrap">
-<img src="assets/logos/specshiny.png" alt="specshiny hex logo" class="software-hex" />
-<div><em>Neuro-symbolic specification engine for dynamic Shiny apps | v0.6.0 (CRAN-ready)</em></div>
-</div>
+<details>
+<summary>Installation &amp; details</summary>
 
 `specshiny` breaks the flexibility-vs.-accessibility trade-off in statistical
 Shiny apps. It compiles natural-language study descriptions into a strictly
@@ -48,12 +37,20 @@ pak::pak("MarcusHarrisUConn/specshiny")
 specshiny::run_specshiny_demo()
 ```
 
-## slurmpilot
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/slurmpilot.png" alt="slurmpilot hex logo" class="software-hex" />
-<div><em>Auto-profiling SLURM cluster orchestration &amp; async Shiny offload | v0.6.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #slurmpilot}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/slurmpilot/" aria-label="slurmpilot documentation"><img src="assets/logos/slurmpilot.png" alt=""><div><h2 class="no-anchor">slurmpilot</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Estimate computing needs and manage R jobs on SLURM clusters.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/slurmpilot/">Docs</a><a href="https://github.com/MarcusHarrisUConn/slurmpilot">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `slurmpilot` eliminates manual SLURM scripting, blind `--mem`/`--time` guessing,
 and frozen Shiny servers for compute-heavy R workflows. It runs empirical
@@ -72,12 +69,20 @@ pak::pak("MarcusHarrisUConn/slurmpilot")
 slurmpilot::run_demo_app()
 ```
 
-## statci
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/statci.png" alt="statci hex logo" class="software-hex" />
-<div><em>Statistical verification, calibration fuzzing, and manuscript auditing | v0.6.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #statci}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/statci/" aria-label="statci documentation"><img src="assets/logos/statci.png" alt=""><div><h2 class="no-anchor">statci</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Check statistical code and compare reported results with fitted models.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/statci/">Docs</a><a href="https://github.com/MarcusHarrisUConn/statci">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `statci` brings automated continuous integration and verification to statistical
 R pipelines and manuscripts. It includes a 20-rule AST methodological linter
@@ -94,12 +99,20 @@ specification-curve robustness suites, and standalone HTML audit dashboards.
 pak::pak("MarcusHarrisUConn/statci")
 ```
 
-## rcapsule
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/rcapsule.png" alt="rcapsule hex logo" class="software-hex" />
-<div><em>Reproducibility capsules and multi-target containerization | v0.6.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #rcapsule}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/rcapsule/" aria-label="rcapsule documentation"><img src="assets/logos/rcapsule.png" alt=""><div><h2 class="no-anchor">rcapsule</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Package an R analysis and its dependencies so others can rerun it.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/rcapsule/">Docs</a><a href="https://github.com/MarcusHarrisUConn/rcapsule">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `rcapsule` compiles R analysis projects, Quarto manuscripts, R Markdown
 reports, `targets` pipelines, and Shiny apps into lean Docker, Docker Compose,
@@ -117,12 +130,20 @@ verification certificates.
 pak::pak("MarcusHarrisUConn/rcapsule")
 ```
 
-## llmmetric
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/llmmetric.png" alt="llmmetric hex logo" class="software-hex" />
-<div><em>Psychometric validation and Prediction-Powered Inference for LLM-coded data | v0.6.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #llmmetric}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/llmmetric/" aria-label="llmmetric documentation"><img src="assets/logos/llmmetric.png" alt=""><div><h2 class="no-anchor">llmmetric</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Evaluate how reliably language models code research data.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/llmmetric/">Docs</a><a href="https://github.com/MarcusHarrisUConn/llmmetric">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `llmmetric` treats large language models explicitly as fallible measurement
 instruments. It orchestrates crossed multi-facet coding designs with strict
@@ -141,12 +162,20 @@ and `ggplot2` diagnostics.
 pak::pak("MarcusHarrisUConn/llmmetric")
 ```
 
-## airgapllm
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/airgapllm.png" alt="airgapllm hex logo" class="software-hex" />
-<div><em>Verifiably offline local large language model workflows under IRB/HIPAA | v0.6.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #airgapllm}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/airgapllm/" aria-label="airgapllm documentation"><img src="assets/logos/airgapllm.png" alt=""><div><h2 class="no-anchor">airgapllm</h2><small>v0.6.0 · CRAN-ready</small></div></a>
+<p>Run language models locally on sensitive research text.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/airgapllm/">Docs</a><a href="https://github.com/MarcusHarrisUConn/airgapllm">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `airgapllm` is a privacy-first workbench for running open-weights local LLMs
 (`Ollama`, `llama.cpp`, `vLLM`) on sensitive human-subjects text under IRB,
@@ -165,9 +194,20 @@ hash-chained JSONL audit logs and IRB compliance packets.
 pak::pak("MarcusHarrisUConn/airgapllm")
 ```
 
----
+</details>
 
-## mlmr
+::::
+
+:::: {.pkg #mlmr}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/mlmr/" aria-label="mlmr documentation"><i class="bi bi-diagram-3" aria-hidden="true"></i><div><h2 class="no-anchor">mlmr</h2><small>Beta</small></div></a>
+<p>Fit and report multilevel models with a guided Shiny workflow.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/mlmr/">Docs</a><a href="https://github.com/MarcusHarrisUConn/mlmr">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `mlmr` is an R package and Shiny app for fitting, understanding, and reporting
 mixed-effects and multilevel models. It is designed for researchers,
@@ -188,12 +228,20 @@ pak::pak("MarcusHarrisUConn/mlmr")
 mlmr::run_mlmr()
 ```
 
-## mcsimr
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/mcsimr.png" alt="mcsimr hex logo" class="software-hex" />
-<div><em>Monte Carlo simulation design, execution, and reporting workbench | v0.1.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #mcsimr}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/mcsimr/" aria-label="mcsimr documentation"><img src="assets/logos/mcsimr.png" alt=""><div><h2 class="no-anchor">mcsimr</h2><small>v0.1.0 · CRAN-ready</small></div></a>
+<p>Design Monte Carlo studies and compare estimators across conditions.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/mcsimr/">Docs</a><a href="https://github.com/MarcusHarrisUConn/mcsimr">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `mcsimr` is an open-source R package and interactive Shiny workbench for
 planning, running, and reporting Monte Carlo simulation studies. Designs are
@@ -222,12 +270,20 @@ pak::pak("MarcusHarrisUConn/mcsimr")
 mcsimr::use_mcsimr_app()
 ```
 
-## DSEMr
+</details>
 
-<div class="software-hex-wrap">
-<img src="assets/logos/DSEMr.png" alt="DSEMr hex logo" class="software-hex" />
-<div><em>Bayesian Dynamic Structural Equation Modeling (Rust backend &amp; Shiny studio) | v0.1.0 (CRAN-ready)</em></div>
-</div>
+::::
+
+:::: {.pkg #dsemr}
+
+```{=html}
+<a class="package-link" href="https://marcusharrisphd.com/DSEMr/" aria-label="DSEMr documentation"><img src="assets/logos/DSEMr.png" alt=""><div><h2 class="no-anchor">DSEMr</h2><small>v0.1.0 · CRAN-ready</small></div></a>
+<p>Model how outcomes change over time and vary across people.</p>
+<div class="paths"><a href="https://marcusharrisphd.com/DSEMr/">Docs</a><a href="https://github.com/MarcusHarrisUConn/DSEMr">GitHub</a></div>
+```
+
+<details>
+<summary>Installation &amp; details</summary>
 
 `DSEMr` is an open-source R package and interactive Shiny studio for Bayesian
 **Dynamic Structural Equation Modeling (DSEM)** of intensive longitudinal and
@@ -260,3 +316,9 @@ Source installation requires R 4.2 or later and a Rust toolchain (`rustc` / `car
 pak::pak("MarcusHarrisUConn/DSEMr")
 DSEMr::run_dsemr()
 ```
+
+</details>
+
+::::
+
+:::::

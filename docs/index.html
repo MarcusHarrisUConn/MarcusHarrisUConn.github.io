@@ -33,7 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./assets/mh-favicon.jpg" rel="icon" type="image/jpeg">
+<link href="./assets/mh.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -88,6 +88,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
 
+<link rel="stylesheet" href="identity.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -217,9 +218,26 @@ ul.task-list li input[type="checkbox"] {
 <p>His emerging research program, <a href="./research.html#computational-credibility">Computational Credibility</a>, examines how computational practices contribute to, constrain, and justify the credibility of scientific knowledge. He develops conceptual frameworks, methodological approaches, and computational tools for evaluating the evidentiary foundations of research.</p>
 </div>
 </div>
-<p><strong>Research Focus</strong> - Computational reproducibility and evaluation of research code - Meta-research on scientific practices, incentives, and methodology - Simulation-based methods and psychometric evaluation</p>
-<p><strong>Current Work</strong> - <a href="./projects.html">Current projects and collaborations</a> - Developing a rubric to evaluate reproducible statistical code - Studying how researchers interpret and apply reproducibility standards - Building open teaching materials for reproducible computational research</p>
-<p><strong>CV</strong> - <a href="./cv.html">View the CV page</a> - <a href="assets/CV.pdf">Download CV (PDF)</a></p>
+<div class="overview">
+<div>
+<p><strong>Research Focus</strong></p>
+<ul>
+<li>Computational reproducibility and evaluation of research code</li>
+<li>Meta-research on scientific practices, incentives, and methodology</li>
+<li>Simulation-based methods and psychometric evaluation</li>
+</ul>
+</div>
+<div>
+<p><strong>Current Work</strong></p>
+<ul>
+<li><a href="./projects.html">Current projects and collaborations</a></li>
+<li>Developing a rubric to evaluate reproducible statistical code</li>
+<li>Studying how researchers interpret and apply reproducibility standards</li>
+<li>Building open teaching materials for reproducible computational research</li>
+</ul>
+</div>
+</div>
+<p><a href="./cv.html">View CV</a> · <a href="assets/CV.pdf">Download CV (PDF)</a></p>
 
 
 
@@ -257,6 +275,8 @@ ul.task-list li input[type="checkbox"] {
       label.textContent = theme === "dark" ? "Innie" : "Outie";
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       button.classList.toggle("is-light", theme === "light");
+      button.title = theme === "dark" ? "Switch to Outie" : "Switch to Innie";
+      document.querySelector(".navbar")?.setAttribute("data-bs-theme", theme);
     }
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -265,6 +285,22 @@ ul.task-list li input[type="checkbox"] {
         return;
       }
 
+      document.querySelector(".navbar-container")?.append(button);
+      const records = {
+        index: "01 / Personnel Record",
+        research: "02 / Computational Credibility Division",
+        projects: "03 / Active Research Files",
+        software: "04 / Computational Systems",
+        cv: "05 / Professional Record"
+      };
+      const key = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+      const title = document.querySelector("main h1");
+      if (title && records[key]) {
+        const record = document.createElement("div");
+        record.className = "record";
+        record.textContent = records[key];
+        title.before(record);
+      }
       var theme = getTheme();
       setTheme(theme);
       syncButton(button, theme);

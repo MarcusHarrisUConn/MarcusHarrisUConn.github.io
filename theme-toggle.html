@@ -37,6 +37,8 @@
       label.textContent = theme === "dark" ? "Innie" : "Outie";
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       button.classList.toggle("is-light", theme === "light");
+      button.title = theme === "dark" ? "Switch to Outie" : "Switch to Innie";
+      document.querySelector(".navbar")?.setAttribute("data-bs-theme", theme);
     }
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -45,6 +47,22 @@
         return;
       }
 
+      document.querySelector(".navbar-container")?.append(button);
+      const records = {
+        index: "01 / Personnel Record",
+        research: "02 / Computational Credibility Division",
+        projects: "03 / Active Research Files",
+        software: "04 / Computational Systems",
+        cv: "05 / Professional Record"
+      };
+      const key = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+      const title = document.querySelector("main h1");
+      if (title && records[key]) {
+        const record = document.createElement("div");
+        record.className = "record";
+        record.textContent = records[key];
+        title.before(record);
+      }
       var theme = getTheme();
       setTheme(theme);
       syncButton(button, theme);

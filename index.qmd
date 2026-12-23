@@ -32,17 +32,23 @@ His emerging research program, [Computational Credibility](research.qmd#computat
 :::
 :::
 
+:::: {.overview}
+::: {}
 **Research Focus**
+
 - Computational reproducibility and evaluation of research code
 - Meta-research on scientific practices, incentives, and methodology
 - Simulation-based methods and psychometric evaluation
+:::
 
+::: {}
 **Current Work**
+
 - [Current projects and collaborations](projects.qmd)
 - Developing a rubric to evaluate reproducible statistical code
 - Studying how researchers interpret and apply reproducibility standards
 - Building open teaching materials for reproducible computational research
+:::
+::::
 
-**CV**
-- [View the CV page](cv.qmd)
-- [Download CV (PDF)](assets/CV.pdf)
+[View CV](cv.qmd) · [Download CV (PDF)](assets/CV.pdf)

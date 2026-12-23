@@ -35,7 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../assets/mh-favicon.jpg" rel="icon" type="image/jpeg">
+<link href="../assets/mh.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -90,6 +90,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
 
+<link rel="stylesheet" href="../identity.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -260,6 +261,8 @@ ul.task-list li input[type="checkbox"] {
       label.textContent = theme === "dark" ? "Innie" : "Outie";
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       button.classList.toggle("is-light", theme === "light");
+      button.title = theme === "dark" ? "Switch to Outie" : "Switch to Innie";
+      document.querySelector(".navbar")?.setAttribute("data-bs-theme", theme);
     }
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -268,6 +271,22 @@ ul.task-list li input[type="checkbox"] {
         return;
       }
 
+      document.querySelector(".navbar-container")?.append(button);
+      const records = {
+        index: "01 / Personnel Record",
+        research: "02 / Computational Credibility Division",
+        projects: "03 / Active Research Files",
+        software: "04 / Computational Systems",
+        cv: "05 / Professional Record"
+      };
+      const key = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+      const title = document.querySelector("main h1");
+      if (title && records[key]) {
+        const record = document.createElement("div");
+        record.className = "record";
+        record.textContent = records[key];
+        title.before(record);
+      }
       var theme = getTheme();
       setTheme(theme);
       syncButton(button, theme);

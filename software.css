@@ -1,0 +1,31 @@
+main.content:has(.packages) {width:min(1100px,92%);margin:0 auto;padding:36px 0;box-shadow:none;background:none;border:none;overflow:visible;font:17px/1.55 var(--display)}
+main.content:has(.packages)::before {display:none}
+.pkg h2 {font-family:var(--display);letter-spacing:0;text-transform:none;text-shadow:none;border:none;color:var(--ink);margin:0;padding:0}
+.pkg small {font:14px/1.6 var(--mono)}
+.pkg p {color:var(--muted)}
+.paths {display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
+.paths a,.pkg summary {font:600 14px/1.6 var(--mono);color:var(--accent);text-decoration:none;letter-spacing:0;text-transform:none}
+.paths a::after {content:" ↗"}
+.paths a:hover {text-decoration:underline}
+.pkg details {padding:0;border:none;box-shadow:none;background:none;margin:0}
+.pkg details p {margin-top:16px}
+.packages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;margin-top:30px}
+.pkg {background:var(--paper);padding:22px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:7px;scroll-margin-top:90px;overflow-wrap:anywhere}
+.pkg:target {outline:2px solid var(--accent)}
+.pkg .package-link {display:flex;align-items:center;gap:16px}
+.pkg .package-link img,.pkg .package-link i {width:68px;height:74px;object-fit:contain;border:none;box-shadow:none;filter:none;font-size:46px;text-align:center;color:var(--accent)}
+.pkg h2 {font-size:25px}
+.pkg small {font-size:12px}
+.pkg>p {margin:16px 0;min-height:4.65em}
+.pkg details {border-top:1px solid var(--line);padding-top:14px;margin-top:18px;color:var(--ink)}
+.pkg details[open] {font-size:16px}
+.pkg details[open] pre code {white-space:pre-wrap;overflow-wrap:anywhere}
+.pkg .package-link {flex-wrap:wrap}
+.pkg:has(details[open])>p {min-height:0}
+.pkg pre {white-space:pre-wrap}
+main.content:has(.packages) {max-width:1080px;grid-column:screen-start/screen-end;text-shadow:none}
+.pkg .package-link {color:var(--ink);text-decoration:none}
+.package-link:hover h2,.package-link:focus-visible h2 {color:var(--accent);text-decoration:underline}
+.package-link:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:1000px){.packages {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.packages {grid-template-columns:1fr}.pkg>p {min-height:0}}
