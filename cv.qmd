@@ -2,12 +2,11 @@
 title: "CV"
 ---
 
+[Download CV (PDF)](assets/CV.pdf) · [Teaching and talks](research.qmd#teaching) · [Dissertation](research.qmd#dissertation)
+
 <div class="cv-viewer">
   <object data="assets/CV.pdf#toolbar=1&navpanes=0" type="application/pdf" class="cv-pdf" aria-label="Marcus Harris CV PDF">
     <iframe src="assets/CV.pdf#toolbar=1&navpanes=0" class="cv-pdf" title="Marcus Harris CV PDF"></iframe>
   </object>
 </div>
 
-<p class="cv-download">
-  <a href="assets/CV.pdf">Download CV (PDF)</a>
-</p>

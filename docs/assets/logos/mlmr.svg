@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 208">
+  <title>mlmr: multilevel models</title>
+  <path fill="#102f41" stroke="#46cfbf" stroke-width="7" d="M90 5 176 55V153L90 203 4 153V55Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#53cfc4" stroke-width="4" d="M36 100 144 52M36 78 144 91M36 114 144 76"/>
+    <path stroke="#ffd28c" stroke-width="6" d="M36 96 144 73"/>
+  </g>
+  <g fill="#e4faf9">
+    <circle cx="52" cy="93" r="5"/><circle cx="83" cy="79" r="5"/><circle cx="132" cy="57" r="5"/>
+    <circle cx="67" cy="103" r="5"/><circle cx="122" cy="84" r="5"/><circle cx="46" cy="79" r="5"/>
+    <text x="90" y="153" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="44">mlmr</text>
+  </g>
+</svg>

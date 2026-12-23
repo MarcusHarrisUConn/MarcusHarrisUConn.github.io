@@ -214,8 +214,8 @@ airgapllm::run_airgapllm_app()
 :::: {.pkg #mlmr}
 
 ```{=html}
-<a class="package-link" href="https://marcusharrisphd.com/mlmr/" aria-label="mlmr documentation"><i class="bi bi-diagram-3" aria-hidden="true"></i><div><h2 class="no-anchor">mlmr</h2><small>Beta</small></div></a>
-<p>Fit and report multilevel models with a guided Shiny workflow.</p>
+<a class="package-link" href="https://marcusharrisphd.com/mlmr/" aria-label="mlmr documentation"><img src="assets/logos/mlmr.svg" alt=""><div><h2 class="no-anchor">mlmr</h2><small>v0.1.1 · Beta</small></div></a>
+<p>Build mixed-effects models level by level in Shiny, then export the R code, equations, and tables.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/mlmr/">Docs</a><a href="https://github.com/MarcusHarrisUConn/mlmr">GitHub</a></div>
 ```
 
@@ -231,8 +231,12 @@ The app uses `lme4` under the hood and supports model setup, centering choices,
 fixed and random effects, interaction terms, APA-style tables, equations,
 diagnostics, and reproducible exports.
 
-- [Open the mlmr documentation site](https://marcusharrisphd.com/mlmr/)
-- [View the GitHub repository](https://github.com/MarcusHarrisUConn/mlmr)
+For example, to study how students' scores change over time, start with repeated observations nested within students. Add a random slope for time to let rates of change vary across students.
+
+- [Getting started](https://marcusharrisphd.com/mlmr/articles/getting-started.html)
+- [Supported models](https://marcusharrisphd.com/mlmr/articles/supported-models.html)
+- [Equations and reporting](https://marcusharrisphd.com/mlmr/articles/equations-and-reporting.html)
+- [Validation and benchmarks](https://marcusharrisphd.com/mlmr/articles/validation-and-benchmarks.html)
 - [Report issues or give beta feedback](https://github.com/MarcusHarrisUConn/mlmr/issues)
 
 ```r

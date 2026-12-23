@@ -89,6 +89,9 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="identity.css">
+<meta property="og:title" content="CV – Marcus Harris">
+<meta property="og:description" content="Marcus Harris studies computational credibility, psychometrics and reproducibility at the University of Connecticut.">
+<meta property="og:site_name" content="Marcus Harris">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -205,12 +208,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="assets/CV.pdf">Download CV (PDF)</a> · <a href="./research.html#teaching">Teaching and talks</a> · <a href="./research.html#dissertation">Dissertation</a></p>
 <div class="cv-viewer">
 <p><object data="assets/CV.pdf#toolbar=1&amp;navpanes=0" type="application/pdf" class="cv-pdf" aria-label="Marcus Harris CV PDF"> <iframe src="assets/CV.pdf#toolbar=1&amp;navpanes=0" class="cv-pdf" title="Marcus Harris CV PDF"></iframe> </object></p>
 </div>
-<p class="cv-download">
-<a href="assets/CV.pdf">Download CV (PDF)</a>
-</p>
 
 
 
@@ -222,6 +223,13 @@ ul.task-list li input[type="checkbox"] {
   </span>
 </button>
 
+<dialog class="protocol" aria-labelledby="protocol-title" aria-describedby="protocol-message">
+  <div class="lift-display">
+    <span class="lift-floor" aria-hidden="true"></span>
+    <strong id="protocol-title">Severance Protocol</strong>
+    <span id="protocol-message">Transitioning consciousness. Please stand by.</span>
+  </div>
+</dialog>
 <div class="workstation">
   <section class="instrument" hidden="" aria-labelledby="instrument-title">
     <div class="instrument-bar">
@@ -459,11 +467,39 @@ ul.task-list li input[type="checkbox"] {
       setTheme(theme);
       syncButton(button, theme);
 
-      button.addEventListener("click", function () {
-        var current = getTheme();
-        var next = current === "dark" ? "light" : "dark";
-        setTheme(next);
-        syncButton(button, next);
+      const lift = document.querySelector(".protocol");
+      document.body.append(lift);
+      button.addEventListener("click", async function () {
+        if (lift.open) return;
+        const next = getTheme() === "dark" ? "light" : "dark";
+        function switchMode() {
+          setTheme(next);
+          syncButton(button, next);
+        }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !lift.showModal) {
+          return switchMode();
+        }
+        lift.querySelector(".lift-floor").textContent = next === "dark" ? "▼  INNIE" : "▲  OUTIE";
+        lift.showModal();
+        // Switch behind closed doors. Escape finishes the trip immediately.
+        const trip = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          trip.forEach(animation => animation.finish());
+        };
+        const doors = trip.filter(animation => animation.animationName === "lift-doors");
+        await Promise.allSettled(doors.map(animation => animation.finished));
+        switchMode();
+        await Promise.allSettled(trip.map(animation => animation.finished));
+        lift.classList.add("opening");
+        const opening = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          opening.forEach(animation => animation.finish());
+        };
+        await Promise.allSettled(opening.map(animation => animation.finished));
+        lift.close();
+        lift.classList.remove("opening");
       });
     });
   })();
@@ -541,7 +577,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/marcusharrisphd\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

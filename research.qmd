@@ -16,11 +16,30 @@ Drawing on psychometrics, validity theory, statistical methodology, metascience,
 
 [Explore current projects and collaborations](projects.qmd) | [Explore research software](software.qmd)
 
+## Dissertation {#dissertation}
+
+What should a reviewer look for when evaluating the code behind a published result? My dissertation develops and validates a rubric for assessing the quality and reproducibility of statistical code in social science research. I use expert feedback and cognitive interviews with researchers to examine how reviewers interpret and apply the criteria.
+
+## Teaching and talks {#teaching}
+
+**Graduate courses at UConn**
+
+- Spring 2026: Reproducibility Journal Club (PSYC 5170)
+- Spring 2024: Reproducible Research in R (EPSY 5195)
+
+**Selected presentations**
+
+- 2026: *Simulation as method, pedagogy, and epistemology: A framework for Monte Carlo simulation methods*. AERA Annual Meeting panel with Z. Collier and K. Reyna.
+- March 2026: *AI tools for academic research*. Presidential invited workshop with J. Wilson, SAM International Business Conference.
+- Fall 2025: *Open Science Conversations*. Language and Cognition Psychology brown bag, University of Connecticut.
+
+[View the full CV](cv.qmd)
+
 ## Research Activities
 
 **ReproducibiliBuddy Team (ACORN Lab)**
 
-![](assets/acorn-logo.png){width=110px}
+![](assets/acorn-logo.png){width=110px fig-alt="ACORN Lab logo"}
 
 I lead the ReproducibiliBuddy team's code review efforts within ACORN Lab, focusing on reproducible workflows, evaluation rubrics, and practical guidance for transparent computational research.
 
@@ -28,11 +47,6 @@ I lead the ReproducibiliBuddy team's code review efforts within ACORN Lab, focus
 <summary><strong>Publications</strong></summary>
 
 - Harris, M.A., & McCoach, D.B. (2025). *Classify with Caution: An illustrative Example Using Mixture Models and Machine Learning*. Journal of Research in Personality.
-
-</details>
-
-<details>
-<summary><strong>Preprints</strong></summary>
 
 </details>
 
@@ -51,14 +65,3 @@ I lead the ReproducibiliBuddy team's code review efforts within ACORN Lab, focus
 
 </details>
 
-<details>
-<summary><strong>Posters</strong></summary>
-
-</details>
-
-<details>
-<summary><strong>Talks</strong></summary>
-
-- Harris, M.A. (2025). *Open Science Conversations – Fall 2025 Brown Bag*. University of Connecticut Language and Cognition Psychology program, Storrs, CT.
-
-</details>

@@ -154,6 +154,13 @@ window.Quarto = {
 
 <link rel="stylesheet" href="identity.css">
 <link rel="stylesheet" href="software.css">
+<meta property="og:title" content="Software – Marcus Harris">
+<meta property="og:description" content="Marcus Harris studies computational credibility, psychometrics and reproducibility at the University of Connecticut.">
+<meta property="og:image" content="https://marcusharrisphd.com/assets/logos/specshiny.png">
+<meta property="og:site_name" content="Marcus Harris">
+<meta property="og:image:alt" content="">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="518">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -379,8 +386,8 @@ Installation &amp; details
 </details>
 </div>
 <div id="mlmr" class="pkg">
-<a class="package-link" href="https://marcusharrisphd.com/mlmr/" aria-label="mlmr documentation"><i class="bi bi-diagram-3" aria-hidden="true"></i><div><h2 class="no-anchor">mlmr</h2><small>Beta</small></div></a>
-<p>Fit and report multilevel models with a guided Shiny workflow.</p>
+<a class="package-link" href="https://marcusharrisphd.com/mlmr/" aria-label="mlmr documentation"><img src="assets/logos/mlmr.svg" alt=""><div><h2 class="no-anchor">mlmr</h2><small>v0.1.1 · Beta</small></div></a>
+<p>Build mixed-effects models level by level in Shiny, then export the R code, equations, and tables.</p>
 <div class="paths"><a href="https://marcusharrisphd.com/mlmr/">Docs</a><a href="https://github.com/MarcusHarrisUConn/mlmr">GitHub</a></div>
 <details>
 <summary>
@@ -388,9 +395,12 @@ Installation &amp; details
 </summary>
 <p><code>mlmr</code> is an R package and Shiny app for fitting, understanding, and reporting mixed-effects and multilevel models. It is designed for researchers, instructors, graduate students, and applied analysts who want a guided model-building workflow without giving up transparent R code.</p>
 <p>The app uses <code>lme4</code> under the hood and supports model setup, centering choices, fixed and random effects, interaction terms, APA-style tables, equations, diagnostics, and reproducible exports.</p>
+<p>For example, to study how students’ scores change over time, start with repeated observations nested within students. Add a random slope for time to let rates of change vary across students.</p>
 <ul>
-<li><a href="https://marcusharrisphd.com/mlmr/">Open the mlmr documentation site</a></li>
-<li><a href="https://github.com/MarcusHarrisUConn/mlmr">View the GitHub repository</a></li>
+<li><a href="https://marcusharrisphd.com/mlmr/articles/getting-started.html">Getting started</a></li>
+<li><a href="https://marcusharrisphd.com/mlmr/articles/supported-models.html">Supported models</a></li>
+<li><a href="https://marcusharrisphd.com/mlmr/articles/equations-and-reporting.html">Equations and reporting</a></li>
+<li><a href="https://marcusharrisphd.com/mlmr/articles/validation-and-benchmarks.html">Validation and benchmarks</a></li>
 <li><a href="https://github.com/MarcusHarrisUConn/mlmr/issues">Report issues or give beta feedback</a></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
@@ -449,6 +459,13 @@ Installation &amp; details
   </span>
 </button>
 
+<dialog class="protocol" aria-labelledby="protocol-title" aria-describedby="protocol-message">
+  <div class="lift-display">
+    <span class="lift-floor" aria-hidden="true"></span>
+    <strong id="protocol-title">Severance Protocol</strong>
+    <span id="protocol-message">Transitioning consciousness. Please stand by.</span>
+  </div>
+</dialog>
 <div class="workstation">
   <section class="instrument" hidden="" aria-labelledby="instrument-title">
     <div class="instrument-bar">
@@ -686,11 +703,39 @@ Installation &amp; details
       setTheme(theme);
       syncButton(button, theme);
 
-      button.addEventListener("click", function () {
-        var current = getTheme();
-        var next = current === "dark" ? "light" : "dark";
-        setTheme(next);
-        syncButton(button, next);
+      const lift = document.querySelector(".protocol");
+      document.body.append(lift);
+      button.addEventListener("click", async function () {
+        if (lift.open) return;
+        const next = getTheme() === "dark" ? "light" : "dark";
+        function switchMode() {
+          setTheme(next);
+          syncButton(button, next);
+        }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !lift.showModal) {
+          return switchMode();
+        }
+        lift.querySelector(".lift-floor").textContent = next === "dark" ? "▼  INNIE" : "▲  OUTIE";
+        lift.showModal();
+        // Switch behind closed doors. Escape finishes the trip immediately.
+        const trip = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          trip.forEach(animation => animation.finish());
+        };
+        const doors = trip.filter(animation => animation.animationName === "lift-doors");
+        await Promise.allSettled(doors.map(animation => animation.finished));
+        switchMode();
+        await Promise.allSettled(trip.map(animation => animation.finished));
+        lift.classList.add("opening");
+        const opening = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          opening.forEach(animation => animation.finish());
+        };
+        await Promise.allSettled(opening.map(animation => animation.finished));
+        lift.close();
+        lift.classList.remove("opening");
       });
     });
   })();
@@ -768,7 +813,7 @@ Installation &amp; details
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/marcusharrisphd\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

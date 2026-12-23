@@ -1,5 +1,6 @@
 ---
 title: "Marcus Harris"
+toc: false
 subtitle: "Computational Credibility - Psychometrics - Meta-Research"
 ---
 
@@ -28,7 +29,9 @@ subtitle: "Computational Credibility - Psychometrics - Meta-Research"
 ::: {.home-hero-copy}
 Marcus Harris is a PhD candidate in Research Methods, Measurement, and Evaluation at the University of Connecticut. His work sits at the intersection of psychology, meta-research, and computational reproducibility.
 
-His emerging research program, [Computational Credibility](research.qmd#computational-credibility), examines how computational practices contribute to, constrain, and justify the credibility of scientific knowledge. He develops conceptual frameworks, methodological approaches, and computational tools for evaluating the evidentiary foundations of research.
+His research program, [Computational Credibility](research.qmd#computational-credibility), asks how researchers can judge whether the code and methods behind a finding support the claim. His [dissertation](research.qmd#dissertation) develops a rubric for evaluating statistical code in the social sciences.
+
+[Explore software](software.qmd) · [View CV](cv.qmd) · [Download CV (PDF)](assets/CV.pdf)
 :::
 :::
 
@@ -51,4 +54,6 @@ His emerging research program, [Computational Credibility](research.qmd#computat
 :::
 ::::
 
-[View CV](cv.qmd) · [Download CV (PDF)](assets/CV.pdf)
+**2026 honors** · First place, AACTE Holmes Dissertation Funding Competition · IBACS Grant Writing Workshop Fellowship Award
+
+[Teaching and talks](research.qmd#teaching) · [Contact Marcus](mailto:marcus.harris@uconn.edu)

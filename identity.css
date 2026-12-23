@@ -144,7 +144,39 @@ main details {box-shadow:none;background:var(--paper)}
 }
 @keyframes illuminate {from {opacity:.65;filter:brightness(.85)} to {opacity:1;filter:brightness(1)}}
 @keyframes cursor-pulse {50% {opacity:.12}}
-.workstation {display:none}
+body > #theme-toggle,.workstation {display:none}
+.protocol {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;overflow:hidden;
+}
+.protocol::backdrop {background:transparent}
+.protocol[open] {display:grid;place-items:center}
+.protocol[open]::before,.protocol[open]::after {
+  content:"";position:absolute;inset:0 50% 0 0;
+  background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#243737,#627673 34%,#3c504e 81%,#344442 97%,#899692 99%,#172624);
+  box-shadow:inset -2px 0 #091716;
+  animation:lift-doors .75s cubic-bezier(.52,0,.34,1) both;
+}
+.protocol[open]::after {inset:0 0 0 50%;scale:-1 1}
+.protocol.opening::before,.protocol.opening::after {animation:lift-open .75s ease-in-out both}
+@keyframes lift-doors {from {transform:translateX(-100%)} to {transform:translateX(0)}}
+@keyframes lift-open {to {transform:translateX(-100%)}}
+.lift-display {
+  z-index:1;display:grid;gap:10px;width:min(90%,510px);text-align:center;padding:24px 16px;
+  color:#d9efea;background:#071d20;border:3px solid #99a7a1;border-radius:6px;
+  box-shadow:0 4px 0 #273432,0 8px 24px #0006,inset 0 0 16px #000;
+  font:15px/1.5 var(--mono);
+}
+.protocol[open] .lift-display {animation:lift-message 3.55s both}
+.lift-floor {color:#ffcd80;white-space:pre}
+.lift-display strong {font-size:22px;color:#86f9ee;text-transform:uppercase}
+@keyframes lift-message {0%,21%,100% {opacity:0} 30%,91% {opacity:1}}
+@media(max-width:991px) {
+  #quarto-header {transform:none!important}
+  main.content:not(:has(.home-hero)) .record {padding-top:22px}
+  main.content {grid-column:screen-start/screen-end;width:92%;padding-top:34px}
+}
 @media screen and (min-width:761px) and (min-height:600px) {
   html[data-theme=dark] {
     --side:max(2.7vw, (100vw - 1420px)/2);

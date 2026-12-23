@@ -7,6 +7,9 @@ project:
 
 website:
   title: "Marcus Harris"
+  site-url: https://marcusharrisphd.com
+  description: "Marcus Harris studies computational credibility, psychometrics and reproducibility at the University of Connecticut."
+  open-graph: true
   favicon: assets/mh.svg
   navbar:
     left:

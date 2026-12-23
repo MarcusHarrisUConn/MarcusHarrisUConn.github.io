@@ -11,6 +11,13 @@
   </span>
 </button>
 
+<dialog class="protocol" aria-labelledby="protocol-title" aria-describedby="protocol-message">
+  <div class="lift-display">
+    <span class="lift-floor" aria-hidden="true"></span>
+    <strong id="protocol-title">Severance Protocol</strong>
+    <span id="protocol-message">Transitioning consciousness. Please stand by.</span>
+  </div>
+</dialog>
 <div class="workstation">
   <section class="instrument" hidden aria-labelledby="instrument-title">
     <div class="instrument-bar">
@@ -248,11 +255,39 @@
       setTheme(theme);
       syncButton(button, theme);
 
-      button.addEventListener("click", function () {
-        var current = getTheme();
-        var next = current === "dark" ? "light" : "dark";
-        setTheme(next);
-        syncButton(button, next);
+      const lift = document.querySelector(".protocol");
+      document.body.append(lift);
+      button.addEventListener("click", async function () {
+        if (lift.open) return;
+        const next = getTheme() === "dark" ? "light" : "dark";
+        function switchMode() {
+          setTheme(next);
+          syncButton(button, next);
+        }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !lift.showModal) {
+          return switchMode();
+        }
+        lift.querySelector(".lift-floor").textContent = next === "dark" ? "▼  INNIE" : "▲  OUTIE";
+        lift.showModal();
+        // Switch behind closed doors. Escape finishes the trip immediately.
+        const trip = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          trip.forEach(animation => animation.finish());
+        };
+        const doors = trip.filter(animation => animation.animationName === "lift-doors");
+        await Promise.allSettled(doors.map(animation => animation.finished));
+        switchMode();
+        await Promise.allSettled(trip.map(animation => animation.finished));
+        lift.classList.add("opening");
+        const opening = lift.getAnimations({subtree:true});
+        lift.oncancel = event => {
+          event.preventDefault();
+          opening.forEach(animation => animation.finish());
+        };
+        await Promise.allSettled(opening.map(animation => animation.finished));
+        lift.close();
+        lift.classList.remove("opening");
       });
     });
   })();
